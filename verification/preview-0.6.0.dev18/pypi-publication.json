@@ -1,0 +1,20 @@
+{
+  "version": "0.6.0.dev18",
+  "project_url": "https://pypi.org/project/seismicx-grtm/0.6.0.dev18/",
+  "sdist_present": false,
+  "wheels": [
+    {
+      "filename": "seismicx_grtm-0.6.0.dev18-cp313-cp313-macosx_11_0_arm64.whl",
+      "sha256": "98c6a4d3abe467793145c33149b44d7059e2f83e0feb9488f24bd5528d14d54b",
+      "size_bytes": 4293721,
+      "url": "https://files.pythonhosted.org/packages/27/e1/edefbc127593e83ae05d9ed532ece7c92ac8894babce249187c636c0dd26/seismicx_grtm-0.6.0.dev18-cp313-cp313-macosx_11_0_arm64.whl"
+    },
+    {
+      "filename": "seismicx_grtm-0.6.0.dev18-cp313-cp313-manylinux_2_31_x86_64.whl",
+      "sha256": "144041b4e0d46971e5f738c364fbc85ef787d14d9073ac5bfedf1566a2cb1984",
+      "size_bytes": 57788022,
+      "url": "https://files.pythonhosted.org/packages/e5/26/f4d0fa9810c928047f977bb86639f5f48858a4801650ec54de849e3fd9e0/seismicx_grtm-0.6.0.dev18-cp313-cp313-manylinux_2_31_x86_64.whl"
+    }
+  ],
+  "verified_utc": "2026-12-25T09:56:10+00:00"
+}

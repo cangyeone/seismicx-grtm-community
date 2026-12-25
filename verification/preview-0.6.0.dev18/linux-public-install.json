@@ -1,0 +1,50 @@
+{
+  "version": "0.6.0.dev18",
+  "python": "3.13.5",
+  "torch": "2.8.0+cu128",
+  "backends": [
+    "cpu",
+    "cuda"
+  ],
+  "no_python_sources": true,
+  "devices": [
+    {
+      "device": "numpy",
+      "accepted_phase": 21,
+      "accepted_group": 21,
+      "phase_max_abs_km_s": 0.0029998655936016583,
+      "group_max_abs_km_s": 0.013342801262350434,
+      "npz_selective_roundtrip": true
+    },
+    {
+      "device": "cpu",
+      "accepted_phase": 21,
+      "accepted_group": 21,
+      "phase_max_abs_km_s": 0.0029998655936016583,
+      "group_max_abs_km_s": 0.013342562843771333,
+      "npz_selective_roundtrip": true
+    },
+    {
+      "device": "cuda",
+      "accepted_phase": 21,
+      "accepted_group": 21,
+      "phase_max_abs_km_s": 0.0029998655936016583,
+      "group_max_abs_km_s": 0.013342562843771333,
+      "npz_selective_roundtrip": true
+    }
+  ],
+  "native_ptx_jit_disabled": true,
+  "native_green_and_robust_check_matches_local_wheel": true,
+  "cuda_architectures_rechecked": [
+    80,
+    86,
+    89,
+    90,
+    120
+  ],
+  "wheel": "seismicx_grtm-0.6.0.dev18-cp313-cp313-manylinux_2_31_x86_64.whl",
+  "sha256": "144041b4e0d46971e5f738c364fbc85ef787d14d9073ac5bfedf1566a2cb1984",
+  "index_url": "https://pypi.org/simple",
+  "test": "Synthetic noise cross-correlation, phase and group dispersion extraction, phase-only NPZ image roundtrip",
+  "verified_utc": "2026-12-25T09:56:10+00:00"
+}
