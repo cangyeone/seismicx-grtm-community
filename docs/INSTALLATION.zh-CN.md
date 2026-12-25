@@ -2,7 +2,7 @@
 
 [English](INSTALLATION.md) | 简体中文 | [首页](../README.zh-CN.md)
 
-观测频散、白化与互相关请安装 [0.6.0.dev17 编译预览版](PREVIEW_0.6.0.dev17.zh-CN.md)，适用于 CPython 3.13。下方的稳定版安装说明对应 0.5.1。
+多架构 CUDA、观测频散、白化与互相关请安装 [0.6.0.dev18 编译预览版](PREVIEW_0.6.0.dev18.zh-CN.md)，适用于 CPython 3.13。下方的稳定版安装说明对应 0.5.1。
 
 使用 Python 3.10–3.14 的虚拟环境：
 
@@ -43,7 +43,7 @@ Linux wheel 同时包含 CPU 和 CUDA，不需要替换两个不同的发行包�
 `available_backends()` 只说明包内有该引擎，不保证当前设备可执行；失败会报错，不会静默回退。
 
 CUDA wheel 包含静态链接的 CUDA 12.8 运行时，安装不需要 toolkit 或 nvcc。
-执行 CUDA 要求兼容驱动和**计算能力 12.0**，已测 RTX 5090；旧架构请用 CPU。
+[dev18](PREVIEW_0.6.0.dev18.zh-CN.md) 包含 SM80、86、89、90 和 120，需兼容 CUDA 12.8 的驱动。旧稳定版 0.5.1 只包含 SM120。
 WSL 需要 Windows 主机驱动提供 GPU 访问。CPU 使用不需要 NVIDIA 显卡或驱动。
 Apple wheel 内含预编译 Metal 库，安装使用不需要 Xcode 或 shader 编译器；已测 M4 Max。
 

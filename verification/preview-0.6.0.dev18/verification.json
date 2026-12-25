@@ -1,0 +1,136 @@
+{
+  "version": "0.6.0.dev18",
+  "date": "2026-12-25",
+  "source_commit": "31f1e171b0ae3b9b67c1eeb304b3b51065728ec3",
+  "platforms": {
+    "macos": {
+      "python": "3.13.4",
+      "torch": "2.15.0",
+      "backends": [
+        "cpu",
+        "metal"
+      ],
+      "tested_accelerator": "M4 Max MPS",
+      "tests_run": 249,
+      "passed": 201,
+      "skipped": 48,
+      "failures": 0,
+      "errors": 0,
+      "audit": "macos-audit.json"
+    },
+    "linux": {
+      "python": "3.13.5",
+      "torch": "2.8.0+cu128",
+      "backends": [
+        "cpu",
+        "cuda"
+      ],
+      "tested_accelerator": "RTX 5090 CUDA",
+      "tests_run": 249,
+      "passed": 237,
+      "skipped": 12,
+      "failures": 0,
+      "errors": 0,
+      "audit": "linux-audit.json",
+      "native_sm": [
+        80,
+        86,
+        89,
+        90,
+        120
+      ],
+      "GRTM_TEST_CUDA": "1",
+      "numpy_only_checks": [
+        "CPU with GPU hidden",
+        "CUDA device 0 with PTX JIT disabled"
+      ]
+    }
+  },
+  "compiled_modules": 37,
+  "python_source_files": 0,
+  "source_distribution": false,
+  "cuda_architectures": "cuda-architectures.json",
+  "cuda_coverage": "NVIDIA cuobjdump native ELF image and kernel entry checks for all five architectures. Hardware tests on RTX 5090 with PTX JIT disabled.",
+  "license": "LicenseRef-SeismicX-Research-NonCommercial",
+  "bytecode_entry_points": [
+    "grtm/__init__.pyc",
+    "grtm/__main__.pyc",
+    "grtm/_robust/__init__.pyc"
+  ],
+  "metal_shader": {
+    "binary_sha256": "35d34e86ab2f41d811027df1d0e863218d02a1ae07958254723fbc4f27aa4912",
+    "shader_sha256": "1cfc6a81a9e96cf8b4330b06c8c925be1ef151a3c0928801e45f1700ec09b69d",
+    "reference_wheel": "seismicx_grtm-0.6.0.dev12-cp312-cp312-macosx_11_0_arm64.whl",
+    "reference_wheel_sha256": "ab087246912704150ab75079ec9f79cf9939d0fb556294ff4aeff9f5eb9482b8",
+    "source_commit": "725c0a4b90801f8d9d443fd604cda44e0a6f0dc5",
+    "bytes": 5310,
+    "note": "Reused unchanged verified shader with newly compiled host libraries."
+  },
+  "installed_feidong": {
+    "pairs": 32,
+    "periods": 49,
+    "velocity_grid": 701,
+    "devices": [
+      "MPS FP32",
+      "CUDA FP64"
+    ],
+    "phase": {
+      "valid_points": 491,
+      "qc_disagreements": 0,
+      "max_abs_velocity_difference_km_s": 5.8372548061846885e-06
+    },
+    "group": {
+      "valid_points": 379,
+      "qc_disagreements": 0,
+      "max_abs_velocity_difference_km_s": 7.040349964082537e-05
+    },
+    "same_velocity_masks_and_qc_as_dev17_on_each_device": true
+  },
+  "native_cuda_check": {
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "ptx_jit_disabled": true,
+    "green_spectrum_relative_l2": 4.69923944099758e-15,
+    "robust_periods_s": [
+      0.25,
+      0.5,
+      0.8,
+      1.0
+    ],
+    "robust_finite_roots": 21,
+    "robust_resident_max_abs_m_s": 2.9999682737980038e-09,
+    "robust_cli_max_abs_m_s": 2.9999682737980038e-09
+  },
+  "forward_and_gradient_comparison": {
+    "version": "0.6.0.dev18",
+    "device": "NVIDIA GeForce RTX 5090",
+    "quantity": "relative L2",
+    "batch": 3,
+    "cpu_vs_cuda": {
+      "green": 6.948171113847422e-15,
+      "green_gradient": 2.221275519157221e-15,
+      "receiver": 6.645935452957556e-16,
+      "receiver_gradient": 1.288561924925777e-15,
+      "phase": 4.3385468128972314e-13,
+      "phase_gradient": 6.361763992584026e-12,
+      "group": 6.763204609429571e-12,
+      "group_gradient": 1.602138959799942e-10
+    },
+    "cuda_dev17_vs_cuda_dev18": {
+      "green": 0.0,
+      "green_gradient": 0.0,
+      "receiver": 0.0,
+      "receiver_gradient": 0.0,
+      "phase": 0.0,
+      "phase_gradient": 0.0,
+      "group": 0.0,
+      "group_gradient": 0.0
+    },
+    "setup": "FP64. Three models. Squared-sum loss with model gradients. Green displacement, constant-Q receiver functions and second overtone Rayleigh phase/group velocities."
+  },
+  "cuda_image_count_per_target": 9,
+  "cuda_kernel_entries_per_target": 68
+}

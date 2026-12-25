@@ -2,7 +2,7 @@
 
 English | [简体中文](INSTALLATION.zh-CN.md) | [Home](../README.md)
 
-For observed dispersion, whitening and correlations, install the [0.6.0.dev17 binary preview](PREVIEW_0.6.0.dev17.md) for CPython 3.13. The stable installation below refers to 0.5.1.
+For multi-architecture CUDA, observed dispersion, whitening and correlations, install the [0.6.0.dev18 binary preview](PREVIEW_0.6.0.dev18.md) for CPython 3.13. The stable installation below refers to 0.5.1.
 
 ## Install from PyPI
 
@@ -64,9 +64,9 @@ included in the wheel, not whether the machine can execute each one. Backend
 failures raise errors instead of silently switching engines.
 
 The Linux wheel includes CUDA 12.8 runtime support, statically linked. You do not
-need `nvcc` or a local CUDA toolkit. **CUDA execution requires an NVIDIA driver
-compatible with CUDA 12.8 and compute capability 12.0.** RTX 5090 is the tested
-GPU. This wheel has no CUDA kernels for older GPU architectures; use CPU there.
+need `nvcc` or a local CUDA toolkit. The [dev18 preview](PREVIEW_0.6.0.dev18.md) supports SM80,
+SM86, SM89, SM90 and SM120 with a CUDA 12.8 compatible driver. The older
+0.5.1 stable wheel targets SM120 only.
 The CPU engine works without an NVIDIA GPU or driver. In WSL, the Windows host
 driver must provide GPU access to WSL.
 

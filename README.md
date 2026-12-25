@@ -12,7 +12,16 @@ data; solver implementation source and development history are not distributed h
 [FK comparison](benchmarks/fk/README.md) ·
 [Report a problem](https://github.com/cangyeone/seismicx-grtm-community/issues)
 
+## One Linux wheel for five CUDA architectures · 0.6.0.dev18
 
+[Install](docs/PREVIEW_0.6.0.dev18.md) · [Kernel coverage](verification/preview-0.6.0.dev18/cuda-architectures.json) · [Validation](verification/preview-0.6.0.dev18/verification.json) · [Download](https://github.com/cangyeone/seismicx-grtm-community/releases/tag/v0.6.0.dev18)
+
+For CPython 3.13, the Linux/WSL wheel contains native code for A100, RTX 3090, RTX 4090, H100 and RTX 5090. Kernel entries were checked on all five targets and device tests ran on an RTX 5090. CPU and Apple Silicon Metal/MPS remain available.
+
+```sh
+python -m pip install --only-binary=:all: "seismicx-grtm==0.6.0.dev18"
+python -m grtm --info
+```
 
 ## Observed dispersion on CPU, CUDA and Apple MPS · 0.6.0.dev17
 

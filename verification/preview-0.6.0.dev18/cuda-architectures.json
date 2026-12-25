@@ -1,0 +1,84 @@
+{
+  "wheel": "seismicx_grtm-0.6.0.dev18-cp313-cp313-manylinux_2_31_x86_64.whl",
+  "sha256": "144041b4e0d46971e5f738c364fbc85ef787d14d9073ac5bfedf1566a2cb1984",
+  "native_sm": [
+    80,
+    86,
+    89,
+    90,
+    120
+  ],
+  "files": {
+    "_grtm_cuda.so": {
+      "native_images": {
+        "80": 5,
+        "86": 5,
+        "89": 5,
+        "90": 5,
+        "120": 5
+      },
+      "ptx_images": {
+        "120": 5
+      },
+      "kernel_entries_per_architecture": 31,
+      "identical_kernel_entry_sets": true
+    },
+    "_grtm_rf_cuda.so": {
+      "native_images": {
+        "80": 1,
+        "86": 1,
+        "89": 1,
+        "90": 1,
+        "120": 1
+      },
+      "ptx_images": {
+        "120": 1
+      },
+      "kernel_entries_per_architecture": 6,
+      "identical_kernel_entry_sets": true
+    },
+    "_grtm_surface_cuda.so": {
+      "native_images": {
+        "80": 1,
+        "86": 1,
+        "89": 1,
+        "90": 1,
+        "120": 1
+      },
+      "ptx_images": {
+        "120": 1
+      },
+      "kernel_entries_per_architecture": 29,
+      "identical_kernel_entry_sets": true
+    },
+    "_grtm_robust_cuda.so": {
+      "native_images": {
+        "80": 1,
+        "86": 1,
+        "89": 1,
+        "90": 1,
+        "120": 1
+      },
+      "ptx_images": {
+        "120": 1
+      },
+      "kernel_entries_per_architecture": 1,
+      "identical_kernel_entry_sets": true
+    },
+    "grtm_robust_cuda": {
+      "native_images": {
+        "80": 1,
+        "86": 1,
+        "89": 1,
+        "90": 1,
+        "120": 1
+      },
+      "ptx_images": {
+        "120": 1
+      },
+      "kernel_entries_per_architecture": 1,
+      "identical_kernel_entry_sets": true
+    }
+  },
+  "cuda_toolkit": "12.8.93"
+}

@@ -1,6 +1,8 @@
 # Release verification
 
-Latest preview · [dev17 installed-wheel checks](preview-0.6.0.dev17/verification.json) · [Wheel manifest](preview-0.6.0.dev17/wheel-manifest.json) · [Dispersion timings](preview-0.6.0.dev17/performance.json)
+Latest preview · [dev18 installed-wheel checks](preview-0.6.0.dev18/verification.json) · [Wheel manifest](preview-0.6.0.dev18/wheel-manifest.json) · [CUDA kernel entries](preview-0.6.0.dev18/cuda-architectures.json)
+
+Previous preview · [dev17 installed-wheel checks](preview-0.6.0.dev17/verification.json) · [Wheel manifest](preview-0.6.0.dev17/wheel-manifest.json) · [Dispersion timings](preview-0.6.0.dev17/performance.json)
 
 Previous preview · [dev16 installed-wheel checks](preview-0.6.0.dev16/verification.json), [CCF timings and errors](preview-0.6.0.dev16/performance.json), [report](../docs/PERFORMANCE_0.6.0.dev16.md).
 

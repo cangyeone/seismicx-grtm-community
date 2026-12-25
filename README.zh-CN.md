@@ -6,7 +6,16 @@
 程序用于层状介质格林函数计算，支持 CPU、CUDA 和 Apple Metal/MPS。
 仓库中的代码片段是公开接口的使用示例，不包含求解器实现源码或开发历史。
 
+## 一个安装包支持五种 CUDA 架构 · 0.6.0.dev18
 
+[安装与设备](docs/PREVIEW_0.6.0.dev18.zh-CN.md) · [内核检查](verification/preview-0.6.0.dev18/cuda-architectures.json) · [验证结果](verification/preview-0.6.0.dev18/verification.json) · [下载](https://github.com/cangyeone/seismicx-grtm-community/releases/tag/v0.6.0.dev18)
+
+适用于 CPython 3.13。Linux/WSL 版内含 A100、RTX 3090、RTX 4090、H100 和 RTX 5090 的原生机器码。五种架构均已检查内核入口，其中 5090 完成实机回归。保留 CPU 及 Apple Silicon Metal/MPS 支持。
+
+```sh
+python -m pip install --only-binary=:all: "seismicx-grtm==0.6.0.dev18"
+python -m grtm --info
+```
 
 ## CPU、CUDA、Apple MPS 观测频散提取 · 0.6.0.dev17
 
