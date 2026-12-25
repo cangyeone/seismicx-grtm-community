@@ -1,0 +1,228 @@
+{
+  "reference": "ShaoboYang-USTC/EGFAnalysisTimeFreq@a7586aee9af8335a8796379d0fe13dc80420a124/Feidong_disp",
+  "cuda_fp64": {
+    "1": {
+      "median_ms": {
+        "cpu": 135.00428496627137,
+        "cuda": 41.815636039245874
+      },
+      "speedup": 3.2285598822307455,
+      "group": {
+        "qc_disagreements": 0,
+        "max_abs_velocity": 1.1324274851176597e-14,
+        "max_abs_image": 1.5543122344752192e-15
+      },
+      "phase": {
+        "qc_disagreements": 0,
+        "max_abs_velocity": 3.1086244689504383e-15,
+        "max_abs_image": 1.8235413179468196e-14
+      }
+    },
+    "32": {
+      "median_ms": {
+        "cpu": 789.1226690262556,
+        "cuda": 43.71509299380705
+      },
+      "speedup": 18.05149240190448,
+      "group": {
+        "qc_disagreements": 0,
+        "max_abs_velocity": 1.1057821325266559e-13,
+        "max_abs_image": 2.55351295663786e-15
+      },
+      "phase": {
+        "qc_disagreements": 0,
+        "max_abs_velocity": 1.6431300764452317e-14,
+        "max_abs_image": 5.198515229398737e-13
+      }
+    },
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "threads": 4,
+    "torch": "2.8.0+cu128",
+    "dtype": "torch.float64",
+    "min_snr": 5,
+    "repeats": 7,
+    "shape": [
+      32,
+      49,
+      701
+    ],
+    "comparison": {
+      "group": {
+        "images": 25,
+        "pearson_median": 0.9999999909441223,
+        "pearson_min": 0.9999997437086627,
+        "reference_points": 495,
+        "picked": 379,
+        "common": 269,
+        "abs_diff_km_s_p50_p90_max": [
+          0.0014598376903864896,
+          0.0023451458979160122,
+          0.002628245892868808
+        ]
+      },
+      "phase": {
+        "images": 25,
+        "pearson_median": 0.9720415197487833,
+        "pearson_min": 0.6404594563032026,
+        "reference_points": 513,
+        "picked": 491,
+        "common": 278,
+        "abs_diff_km_s_p50_p90_max": [
+          0.0015102562915358941,
+          0.0032369507245102016,
+          0.010863442677879753
+        ]
+      }
+    }
+  },
+  "cuda_fp32": {
+    "1": {
+      "median_ms": {
+        "cpu": 70.69482596125454,
+        "cuda": 42.796042980626225
+      },
+      "speedup": 1.6519009945208742,
+      "group": {
+        "qc_disagreements": 0,
+        "max_abs_velocity": 0.0000029802322387695312,
+        "max_abs_image": 7.152557373046875e-7
+      },
+      "phase": {
+        "qc_disagreements": 0,
+        "max_abs_velocity": 9.5367431640625e-7,
+        "max_abs_image": 0.0000038929283618927
+      }
+    },
+    "32": {
+      "median_ms": {
+        "cpu": 378.5209570196457,
+        "cuda": 43.4316840255633
+      },
+      "speedup": 8.715318448090878,
+      "group": {
+        "qc_disagreements": 0,
+        "max_abs_velocity": 0.00008296966552734375,
+        "max_abs_image": 0.0000015497207641601562
+      },
+      "phase": {
+        "qc_disagreements": 0,
+        "max_abs_velocity": 0.0000045299530029296875,
+        "max_abs_image": 0.0002029798924922943
+      }
+    },
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "threads": 4,
+    "torch": "2.8.0+cu128",
+    "dtype": "torch.float32",
+    "min_snr": 5,
+    "repeats": 7,
+    "shape": [
+      32,
+      49,
+      701
+    ],
+    "comparison": {
+      "group": {
+        "images": 25,
+        "pearson_median": 0.9999999909394884,
+        "pearson_min": 0.9999997437280373,
+        "reference_points": 495,
+        "picked": 379,
+        "common": 269,
+        "abs_diff_km_s_p50_p90_max": [
+          0.0014610099792480291,
+          0.0023499584197996803,
+          0.002671308517455895
+        ]
+      },
+      "phase": {
+        "images": 25,
+        "pearson_median": 0.9720415743016452,
+        "pearson_min": 0.6404592246742146,
+        "reference_points": 513,
+        "picked": 491,
+        "common": 278,
+        "abs_diff_km_s_p50_p90_max": [
+          0.0015102529525756747,
+          0.0032368640899656854,
+          0.010863756179809503
+        ]
+      }
+    }
+  },
+  "mps_fp32": {
+    "1": {
+      "median_ms": {
+        "cpu": 44.4674170576036,
+        "mps": 18.69854098185897
+      },
+      "speedup": 2.378122287762729,
+      "group": {
+        "qc_disagreements": 0,
+        "max_abs_velocity": 0.000007748603820800781,
+        "max_abs_image": 0.0000013709068298339844
+      },
+      "phase": {
+        "qc_disagreements": 0,
+        "max_abs_velocity": 0.0000030994415283203125,
+        "max_abs_image": 0.00000432133674621582
+      }
+    },
+    "32": {
+      "median_ms": {
+        "cpu": 288.45837502740324,
+        "mps": 35.80666705965996
+      },
+      "speedup": 8.055996235192257,
+      "group": {
+        "qc_disagreements": 0,
+        "max_abs_velocity": 0.00008678436279296875,
+        "max_abs_image": 0.0000017881393432617188
+      },
+      "phase": {
+        "qc_disagreements": 0,
+        "max_abs_velocity": 0.0000069141387939453125,
+        "max_abs_image": 0.0003571179695427418
+      }
+    },
+    "gpu": "Apple MPS",
+    "threads": 4,
+    "torch": "2.11.0",
+    "dtype": "torch.float32",
+    "min_snr": 5,
+    "repeats": 7,
+    "shape": [
+      32,
+      49,
+      701
+    ],
+    "comparison": {
+      "group": {
+        "images": 25,
+        "pearson_median": 0.9999999909327026,
+        "pearson_min": 0.99999974376761,
+        "reference_points": 495,
+        "picked": 379,
+        "common": 269,
+        "abs_diff_km_s_p50_p90_max": [
+          0.0014729166030884588,
+          0.0023455715179442117,
+          0.0026562881469724964
+        ]
+      },
+      "phase": {
+        "images": 25,
+        "pearson_median": 0.9720415481077972,
+        "pearson_min": 0.6404591293395194,
+        "reference_points": 513,
+        "picked": 491,
+        "common": 278,
+        "abs_diff_km_s_p50_p90_max": [
+          0.0015104913711547763,
+          0.003236935615539416,
+          0.01086637878417962
+        ]
+      }
+    }
+  }
+}

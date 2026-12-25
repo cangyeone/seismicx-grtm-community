@@ -14,6 +14,16 @@ data; solver implementation source and development history are not distributed h
 
 
 
+## Observed dispersion on CPU, CUDA and Apple MPS · 0.6.0.dev17
+
+[Install](docs/PREVIEW_0.6.0.dev17.md) · [Dispersion API](docs/EGF_DISPERSION.md) · [Validation](verification/preview-0.6.0.dev17/verification.json) · [Binary release](https://github.com/cangyeone/seismicx-grtm-community/releases/tag/v0.6.0.dev17)
+
+Extract group and phase velocities from stacked correlations or empirical Green functions. Automatic picking returns two images, masks, SNR and per-period rejection reasons. Choose either image, both or just the curves when saving NPZ. Whitening and correlation now also run on MPS. CPython 3.13 wheels contain compiled extensions and bytecode entry points.
+
+```sh
+python -m pip install --only-binary=:all: seismicx-grtm==0.6.0.dev17
+```
+
 ## Complete noise correlations: 0.6.0.dev16
 
 [Install](docs/PREVIEW_0.6.0.dev16.md) · [CPU/CUDA API](docs/NOISE_CORRELATION.md) · [Performance](docs/PERFORMANCE_0.6.0.dev16.md) · [Compiled wheels](https://github.com/cangyeone/seismicx-grtm-community/releases/tag/v0.6.0.dev16)

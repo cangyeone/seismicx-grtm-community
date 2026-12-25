@@ -1,11 +1,11 @@
-# CPU/CUDA noise cross-correlation
+# CPU/CUDA/MPS noise cross-correlation
 
-[中文](NOISE_CORRELATION.zh-CN.md) · [Spectral whitening](DATA_PROCESSING.md)
+[中文](NOISE_CORRELATION.zh-CN.md) · [Spectral whitening](DATA_PROCESSING.md) · [Extract dispersion](EGF_DISPERSION.md)
 
 `grtm.noise_cross_correlation` processes real recordings shaped
 `[..., station, sample]`. All leading dimensions are independent model, day or
 record batches. It supports NumPy CPU and PyTorch CPU/CUDA float32/float64;
-NumPy integer input is promoted to float64. MPS and half precision are rejected.
+NumPy integer input is promoted to float64. Dev17 supports MPS float32. Half precision is unsupported.
 This API is introduced in **0.6.0.dev16**; dev15 only contains whitening.
 
 ```python
@@ -123,7 +123,7 @@ are arrays/tensors on the same device. `nfft`, window/step lengths,
 ## Device residency, gradients and memory
 
 All numerical processing, gap masks, FFTs, pair products, reductions, PWS and
-gradients stay on the input CPU/CUDA device. There is no CUDA-to-CPU fallback.
+gradients stay on the input CPU/CUDA/MPS device. There is no CUDA-to-CPU fallback.
 Lists/NumPy arrays supplied as pair indices or weights are copied once to CUDA;
 tensor indices and weights must already match the record device.
 Default validation can synchronize scalars for finiteness, pair bounds and

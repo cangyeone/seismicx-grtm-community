@@ -1,0 +1,76 @@
+{
+  "version": "0.6.0.dev17",
+  "date": "2026-12-25",
+  "source_commit": "6ab71c20740fada6b3b90529c143be43feca021c",
+  "platforms": {
+    "macos": {
+      "python": "3.13.4",
+      "torch": "2.15.0",
+      "backends": [
+        "cpu",
+        "metal"
+      ],
+      "tested_accelerator": "M4 Max MPS",
+      "tests_run": 249,
+      "passed": 201,
+      "skipped": 48,
+      "failures": 0,
+      "errors": 0,
+      "audit": "macos-audit.json"
+    },
+    "linux": {
+      "python": "3.13.5",
+      "torch": "2.8.0+cu128",
+      "backends": [
+        "cpu",
+        "cuda"
+      ],
+      "tested_accelerator": "RTX 5090 CUDA",
+      "tests_run": 249,
+      "passed": 225,
+      "skipped": 24,
+      "failures": 0,
+      "errors": 0,
+      "audit": "linux-audit.json"
+    }
+  },
+  "compiled_modules": 37,
+  "python_source_files": 0,
+  "source_distribution": false,
+  "performance_report": "performance.json",
+  "performance_scope": "Identical algorithm measured before packaging. Installed-wheel checks use the Feidong pair set and the full test suite.",
+  "license": "LicenseRef-SeismicX-Research-NonCommercial",
+  "bytecode_entry_points": [
+    "grtm/__init__.pyc",
+    "grtm/__main__.pyc",
+    "grtm/_robust/__init__.pyc"
+  ],
+  "metal_shader": {
+    "binary_sha256": "35d34e86ab2f41d811027df1d0e863218d02a1ae07958254723fbc4f27aa4912",
+    "shader_sha256": "1cfc6a81a9e96cf8b4330b06c8c925be1ef151a3c0928801e45f1700ec09b69d",
+    "reference_wheel": "seismicx_grtm-0.6.0.dev12-cp312-cp312-macosx_11_0_arm64.whl",
+    "reference_wheel_sha256": "ab087246912704150ab75079ec9f79cf9939d0fb556294ff4aeff9f5eb9482b8",
+    "source_commit": "725c0a4b90801f8d9d443fd604cda44e0a6f0dc5",
+    "bytes": 5310,
+    "note": "Reused unchanged verified shader with newly compiled host libraries."
+  },
+  "installed_feidong": {
+    "pairs": 32,
+    "periods": 49,
+    "velocity_grid": 701,
+    "devices": [
+      "MPS FP32",
+      "CUDA FP64"
+    ],
+    "phase": {
+      "valid_points": 491,
+      "qc_disagreements": 0,
+      "max_abs_velocity_difference_km_s": 5.8372548061846885e-06
+    },
+    "group": {
+      "valid_points": 379,
+      "qc_disagreements": 0,
+      "max_abs_velocity_difference_km_s": 7.040349964082537e-05
+    }
+  }
+}

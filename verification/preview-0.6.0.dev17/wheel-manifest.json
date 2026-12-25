@@ -1,0 +1,20 @@
+{
+  "version": "0.6.0.dev17",
+  "source_commit": "6ab71c20740fada6b3b90529c143be43feca021c",
+  "sdist": false,
+  "compiled_implementation_modules": 37,
+  "wheels": [
+    {
+      "filename": "seismicx_grtm-0.6.0.dev17-cp313-cp313-macosx_11_0_arm64.whl",
+      "sha256": "d65b10324e6acba0de5f24ecc76f3431dcb9fbb065c9e01ce234944fbd839076",
+      "size_bytes": 4293584,
+      "download_url": "https://github.com/cangyeone/seismicx-grtm-community/releases/download/v0.6.0.dev17/seismicx_grtm-0.6.0.dev17-cp313-cp313-macosx_11_0_arm64.whl"
+    },
+    {
+      "filename": "seismicx_grtm-0.6.0.dev17-cp313-cp313-manylinux_2_31_x86_64.whl",
+      "sha256": "48057608e1d37c71ffaa18ae83a2cb95833382edc8369325f420a3d051a0e2f7",
+      "size_bytes": 20254992,
+      "download_url": "https://github.com/cangyeone/seismicx-grtm-community/releases/download/v0.6.0.dev17/seismicx_grtm-0.6.0.dev17-cp313-cp313-manylinux_2_31_x86_64.whl"
+    }
+  ]
+}

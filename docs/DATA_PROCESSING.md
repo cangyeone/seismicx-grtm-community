@@ -1,13 +1,13 @@
 # Spectral whitening
 
-For complete CPU/CUDA windowed correlations and stacks, see [noise cross-correlation](NOISE_CORRELATION.md) (dev16).
+For complete CPU/CUDA/MPS windowed correlations and stacks, see [noise cross-correlation](NOISE_CORRELATION.md) (dev17).
 
 English | [简体中文](DATA_PROCESSING.zh-CN.md)
 
 The `grtm.processing` module provides **smooth spectral whitening** and
 **strict (phase-only) whitening** for observed or synthetic seismic records.
 Both functions are also exported from `grtm` in preview `0.6.0.dev15`.
-See [installation](PREVIEW_0.6.0.dev15.md); stable PyPI 0.5.1 does not include it.
+See [installation](PREVIEW_0.6.0.dev17.md); stable PyPI 0.5.1 does not include it.
 
 ```python
 from grtm.processing import spectral_whiten, whiten_spectrum
@@ -89,14 +89,14 @@ before whitening. There is no implicit time normalization or final RMS scaling.
 Whitening removes absolute amplitude information; use identical settings when
 comparing processed observations and predictions.
 
-## CPU, CUDA and gradients
+## CPU, CUDA, MPS and gradients
 
 NumPy float32/64 and complex64/128 run on CPU. PyTorch tensors of those dtypes
 run on their input CPU or CUDA device, including FFT, smoothing, normalization
 and inverse FFT. No NumPy conversion, host array copy or automatic device
-fallback occurs on the tensor path. PyTorch is optional; after installing the dev15 wheel, install a CPU/CUDA PyTorch
+fallback occurs on the tensor path. PyTorch is optional; after installing the dev17 wheel, install a CPU/CUDA/MPS PyTorch
 build appropriate for your device (`pip install torch` for the default build).
-Float16/bfloat16 and MPS are currently rejected explicitly.
+Dev17 supports MPS float32/complex64. Half precision is unsupported.
 
 ```python
 import torch

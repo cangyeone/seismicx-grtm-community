@@ -2,7 +2,7 @@
 
 English | [简体中文](INSTALLATION.zh-CN.md) | [Home](../README.md)
 
-For spectral whitening and the current research interfaces, use the [0.6.0.dev16 binary preview](PREVIEW_0.6.0.dev16.md), available for CPython 3.13. The stable installation below remains 0.5.1.
+For observed dispersion, whitening and correlations, install the [0.6.0.dev17 binary preview](PREVIEW_0.6.0.dev17.md) for CPython 3.13. The stable installation below refers to 0.5.1.
 
 ## Install from PyPI
 

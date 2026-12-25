@@ -1,12 +1,12 @@
 # 数据处理：频谱白化
 
-完整 CPU/CUDA 分窗互相关与叠加见[噪声互相关](NOISE_CORRELATION.zh-CN.md)（dev16）。
+完整 CPU/CUDA/MPS 分窗互相关与叠加见[噪声互相关](NOISE_CORRELATION.zh-CN.md)（dev17）。
 
 [English](DATA_PROCESSING.md) | 简体中文
 
 新增 `grtm.processing` 数据处理模块，提供平滑谱白化和严格白化。
 也可直接从 `grtm` 导入，功能包含于 `0.6.0.dev15` 预览版。
-见[安装说明](PREVIEW_0.6.0.dev15.zh-CN.md)；稳定 PyPI 0.5.1 尚未包含。
+见[安装说明](PREVIEW_0.6.0.dev17.zh-CN.md)；稳定 PyPI 0.5.1 尚未包含。
 
 ```python
 from grtm.processing import spectral_whiten, whiten_spectrum
@@ -78,12 +78,12 @@ whitened = np.fft.irfft(Xw, n=n, axis=-1)
 即 DC 和偶数长度的 Nyquist 分量为实数。
 白化会移除绝对振幅信息；用于反演时，观测和预测应使用同一套处理参数。
 
-## CPU、CUDA 和微分
+## CPU、CUDA、MPS 和微分
 
 NumPy 使用 CPU；PyTorch float32/64、complex64/128 使用输入张量所在的 CPU/CUDA。
 FFT、滑动平均、归一化、逆 FFT 和梯度都在该设备完成，不自动回退 CPU。
 NumPy 路径不依赖 PyTorch；张量路径需要安装 PyTorch。
-暂不支持 float16、bfloat16 和 MPS，遇到这些输入会明确报错。
+dev17 支持 MPS float32/complex64，暂不支持 float16 和 bfloat16。
 
 ```python
 import torch

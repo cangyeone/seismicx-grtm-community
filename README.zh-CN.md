@@ -8,6 +8,16 @@
 
 
 
+## CPU、CUDA、Apple MPS 观测频散提取 · 0.6.0.dev17
+
+[安装](docs/PREVIEW_0.6.0.dev17.zh-CN.md) · [频散提取接口](docs/EGF_DISPERSION.zh-CN.md) · [验证结果](verification/preview-0.6.0.dev17/verification.json) · [二进制下载](https://github.com/cangyeone/seismicx-grtm-community/releases/tag/v0.6.0.dev17)
+
+从台站互相关或经验格林函数自动提取群速度和相速度，返回两张图、有效掩码、信噪比和逐点质控原因。NPZ 可选存单图、双图或仅曲线。白化和互相关也已支持 MPS。两个 CPython 3.13 安装包均使用编译扩展和字节码入口。
+
+```sh
+python -m pip install --only-binary=:all: seismicx-grtm==0.6.0.dev17
+```
+
 ## 完整噪声互相关：0.6.0.dev16
 
 [安装](docs/PREVIEW_0.6.0.dev16.zh-CN.md) · [CPU/CUDA 接口](docs/NOISE_CORRELATION.zh-CN.md) · [性能](docs/PERFORMANCE_0.6.0.dev16.zh-CN.md) · [编译包](https://github.com/cangyeone/seismicx-grtm-community/releases/tag/v0.6.0.dev16)

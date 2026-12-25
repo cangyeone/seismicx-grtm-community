@@ -1,11 +1,11 @@
-# CPU/CUDA 噪声互相关
+# CPU/CUDA/MPS 噪声互相关
 
-[English](NOISE_CORRELATION.md) · [两种谱白化](DATA_PROCESSING.zh-CN.md)
+[English](NOISE_CORRELATION.md) · [两种谱白化](DATA_PROCESSING.zh-CN.md) · [提取频散](EGF_DISPERSION.zh-CN.md)
 
 `grtm.noise_cross_correlation` 接收真实记录或合成记录，形状为
 `[..., 台站, 采样点]`，前导维度可代表模型、日期或记录 batch。
 支持 NumPy CPU 和 PyTorch CPU/CUDA 的 float32/float64，NumPy 整数提升为 float64。
-暂不支持 MPS 或半精度；不静默回退 CPU。本接口从 **0.6.0.dev16** 起提供，dev15 只有白化。
+dev17 新增 MPS float32，不支持半精度，不自动回退 CPU。本接口从 **0.6.0.dev16** 起提供，dev15 只有白化。
 
 ```python
 import torch
@@ -95,7 +95,7 @@ valid = result["valid"]       # 无有效窗口的台站对为 False，CCF 为 N
 
 ## 设备、显存及梯度
 
-去趋势、时间归一化、白化、缺测掩码、FFT、互谱、叠加、PWS 和微分均留在输入 CPU/CUDA。
+去趋势、时间归一化、白化、缺测掩码、FFT、互谱、叠加、PWS 和微分均留在输入 CPU/CUDA/MPS。
 台站对/权重若传入主机列表或 NumPy，会在入口复制一次；张量参数必须与记录位于同一设备。
 默认校验有限值、台站对范围和权重可能触发标量同步。上游已校验时使用
 `check_finite=False` 可去除这些同步；`nan_policy="omit"` 仍在设备上处理缺测。

@@ -33,3 +33,8 @@ original README to Yunyi Qian (SUSTech,
 2020-12-20). Its source and build files are not distributed in the current
 repository or source packages. Archived comparison measurements retain their
 original provenance and do not imply authorship of that implementation.
+
+The observational dispersion module independently implements time and
+frequency analysis based on [EGFAnalysisTimeFreq](https://github.com/ShaoboYang-USTC/EGFAnalysisTimeFreq)
+by Huajian Yao and contributors. The Feidong benchmark reads the upstream
+example separately. The MATLAB implementation and waveforms are not bundled.
