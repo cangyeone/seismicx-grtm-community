@@ -2,6 +2,14 @@
 
 [Wheel manifest](0.7.0/wheel-manifest.json) · [Test results](0.7.0/verification.json) · [CUDA kernel coverage](0.7.0/cuda-architectures.json) · [SHA-256](../downloads/SHA256SUMS-0.7.0)
 
+## Public downloads
+
+The [PyPI and GitHub checks](0.7.0/public-install.json) compare all ten PyPI wheel hashes and all thirteen GitHub release assets with the local distribution. The public pip index selected 0.7.0 for each supported Python and platform combination.
+
+On CPython 3.13 we downloaded the package without a version pin from PyPI on macOS and Linux, checked the SHA-256 values, installed the downloaded wheels and repeated native forward modelling, correlation, dispersion picking and NPZ tests. For each of the other four Python versions we also ran the local wheel tests covering package loading, whitening, correlations and observed dispersion. On each version 33 cases passed on macOS and 34 on Linux, with 16 and 15 skips respectively.
+
+## Installed wheel tests
+
 We installed all ten wheels on their matching CPython interpreters. Each installation reported 0.7.0 and ran a Green function example on CPU and its native GPU backend. Each wheel contains 37 compiled extensions and three bytecode entry points. Package contents and RECORD hashes were checked separately for each wheel.
 
 | Platform | Python versions tested for CPU/GPU forward modelling | Full suite on CPython 3.13 | Passed | Skipped | Failed |
