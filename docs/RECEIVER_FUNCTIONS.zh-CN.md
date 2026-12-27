@@ -2,7 +2,7 @@
 
 [English](RECEIVER_FUNCTIONS.md) | 简体中文
 
-安装反演依赖：`python -m pip install 'seismicx-grtm[rf]==0.5.1'`。合成与 H–κ 叠加使用 NumPy，反演时才加载 SciPy。
+安装反演依赖：`python -m pip install 'seismicx-grtm[rf]==0.7.0'`。合成与 H–κ 叠加使用 NumPy，反演时才加载 SciPy。
 ```python
 import numpy as np
 import grtm

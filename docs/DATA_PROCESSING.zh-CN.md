@@ -1,12 +1,11 @@
 # 数据处理：频谱白化
 
-完整 CPU/CUDA/MPS 分窗互相关与叠加见[噪声互相关](NOISE_CORRELATION.zh-CN.md)（dev17）。
+分窗、预处理、叠加与缺测掩码的完整 CPU/CUDA/MPS 流程见[噪声互相关](NOISE_CORRELATION.zh-CN.md)。
 
 [English](DATA_PROCESSING.md) | 简体中文
 
 新增 `grtm.processing` 数据处理模块，提供平滑谱白化和严格白化。
-也可直接从 `grtm` 导入，功能包含于 `0.6.0.dev15` 预览版。
-见[安装说明](PREVIEW_0.6.0.dev17.zh-CN.md)；稳定 PyPI 0.5.1 尚未包含。
+也可直接从 `grtm` 导入。0.7.0 已包含两种白化方法。
 
 ```python
 from grtm.processing import spectral_whiten, whiten_spectrum
@@ -83,7 +82,7 @@ whitened = np.fft.irfft(Xw, n=n, axis=-1)
 NumPy 使用 CPU；PyTorch float32/64、complex64/128 使用输入张量所在的 CPU/CUDA。
 FFT、滑动平均、归一化、逆 FFT 和梯度都在该设备完成，不自动回退 CPU。
 NumPy 路径不依赖 PyTorch；张量路径需要安装 PyTorch。
-dev17 支持 MPS float32/complex64，暂不支持 float16 和 bfloat16。
+支持 MPS float32/complex64。暂不支持 float16 和 bfloat16。
 
 ```python
 import torch
@@ -103,5 +102,8 @@ assert y.device == x.device == gradient.device
 
 完整示例：`python examples/spectral_whitening.py --device numpy`，
 也可使用 `--device cpu` 或 `--device cuda`。
-公式、相位、频带、全零、batch、精度、梯度和设备驻留测试在私有实现仓库执行。
-公开验证结果见[dev15 验证记录](../verification/preview-0.6.0.dev15/verification.json)。
+公式、相位、频带、全零、batch、精度、梯度和设备驻留测试：
+
+```sh
+PYTHONPATH=python python -m unittest discover -s tests -p test_processing.py -v
+```

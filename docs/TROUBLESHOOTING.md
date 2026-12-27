@@ -7,8 +7,8 @@
 | `No matching distribution found` | Use CPython 3.10–3.14 and a supported OS/architecture; upgrade pip. Intel Macs, native Windows, Linux ARM, PyPy and free-threaded Python are not covered. |
 | `ModuleNotFoundError: grtm` | Run installation and execution with the same interpreter: `python -m pip`; check the active virtual environment. The install name is `seismicx-grtm`. |
 | Wrong module imported | Avoid a local file named `grtm.py`; print `grtm.__file__`. Remove the old `grtm-green` distribution if installed. |
-| CUDA listed but fails to initialize | A bundled library does not guarantee a usable GPU. Verify NVIDIA driver/WSL access and compute capability 12.0; use `backend="cpu"` on unsupported hardware. |
-| CUDA reports no compatible kernel image | The 0.5.1 binary targets compute capability 12.0, not older NVIDIA architectures. |
+| CUDA listed but fails to initialize | A bundled library does not guarantee a usable GPU. Verify NVIDIA driver/WSL access and driver compatibility with CUDA 12.8. Use `backend="cpu"` on unsupported hardware. |
+| CUDA reports no compatible kernel image | Run `python -m grtm --info` and verify 0.7.0. Linux wheels target SM80, SM86, SM89, SM90 and SM120. See [GPU selection](INSTALLATION.md). |
 | MPS dtype error | PyTorch MPS tensors need float32/complex64. Set both tensor device and solver backend; use CPU float64 when needed. |
 | GPU is slower | Small jobs may not amortize setup/transfers. Time the complete API call after warmup; compare the same model, grid and outputs. |
 | High memory consumption | Use model iterators, fewer concurrent workers, selected fields and VJP instead of dense Jacobians. JAX derivative callbacks retain dense Jacobians. |

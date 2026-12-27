@@ -69,4 +69,4 @@ the Apple GPU. JAX derivative callbacks construct dense Jacobians; they are
 not the streamed PyTorch VJP implementation.
 
 See [numerical notes](NUMERICAL_NOTES.md), [framework guide](PYTHON_FORWARD.md),
-and [0.5.1 release validation](../verification/README.md).
+and [0.7.0 release validation](../verification/README.md).

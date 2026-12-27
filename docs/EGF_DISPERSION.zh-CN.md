@@ -55,7 +55,7 @@ a = load_dispersion("pairs.npz")  # NumPy 字典
 
 ## 肥东实例和实测
 
-`grtm.dispersion_io.read_egf(path)` 读取上游双站文本，两行台站经纬度和可选高程（m），之后三列为时延、正支、负支。返回 `waveforms`、`dt`、`distance_km` 和 `stations`。安装和数据格式见[编译包指南](PREVIEW_0.6.0.dev17.zh-CN.md)。
+`grtm.dispersion_io.read_egf(path)` 读取上游双站文本，两行台站经纬度和可选高程（m），之后三列为时延、正支、负支。返回 `waveforms`、`dt`、`distance_km` 和 `stations`。安装和数据格式见[编译包指南](INSTALLATION.zh-CN.md)。
 
 32 对台站、49 个周期、701 个速度点，使用上游的两条地区均值曲线。每种设备预热 3 次，报告同步计时 7 次的中位数。输入已驻留，计时从互相关到两张图和两条质控后曲线，排除文件读写、绘图和数据传输。各行均与同机 4 线程、同精度 PyTorch CPU 对照。
 
@@ -65,4 +65,4 @@ a = load_dispersion("pairs.npz")  # NumPy 字典
 | Threadripper PRO 3955WX / RTX 5090 FP32 | 70.69 / 42.80 | 1.65× | 378.52 / 43.43 | 8.72× |
 | M4 Max / MPS FP32 | 44.47 / 18.70 | 2.38× | 288.46 / 35.81 | 8.06× |
 
-三个对照的质控码均逐点一致。32 对的 CUDA FP64 最大速度差为 1.11×10⁻¹³ km/s，MPS FP32 为 8.68×10⁻⁵ km/s。上游提供 25 对成图，群速度图和相速度图逐对 Pearson 相关系数中位数为 0.99999999 和 0.9720，最低为 0.99999974 和 0.6405。短周期选取不同群到时窗会影响相速度图。上游实例门槛为 SNR 0，本实现默认 5。GRTM 共保留 379 个群速度点和 491 个相速度点。上游给出的 495 和 513 个有效点中，双方共同接受 269 和 278 个，绝对差中位数分别为 0.00146 和 0.00151 km/s。该对照衡量与上游结果的一致程度。[测试记录](../verification/preview-0.6.0.dev17/verification.json) · [原始计时与误差](../verification/preview-0.6.0.dev17/performance.json)
+三个对照的质控码均逐点一致。32 对的 CUDA FP64 最大速度差为 1.11×10⁻¹³ km/s，MPS FP32 为 8.68×10⁻⁵ km/s。上游提供 25 对成图，群速度图和相速度图逐对 Pearson 相关系数中位数为 0.99999999 和 0.9720，最低为 0.99999974 和 0.6405。短周期选取不同群到时窗会影响相速度图。上游实例门槛为 SNR 0，本实现默认 5。GRTM 共保留 379 个群速度点和 491 个相速度点。上游给出的 495 和 513 个有效点中，双方共同接受 269 和 278 个，绝对差中位数分别为 0.00146 和 0.00151 km/s。该对照衡量与上游结果的一致程度。[测试记录](../verification/0.7.0/verification.json) · [原始计时与误差](../verification/preview-0.6.0.dev17/performance.json)

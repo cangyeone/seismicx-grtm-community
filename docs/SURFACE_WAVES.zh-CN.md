@@ -13,24 +13,12 @@ dev7 的解析伴随、CUDA 反向 AD/FFT 和 Levin 联合波形/JVP 更新见[�
 
 ## 安装与最小调用
 
-[0.6.0.dev4 二进制预览版](https://github.com/cangyeone/seismicx-grtm-community/releases/tag/v0.6.0.dev4)
-提供预编译 wheel；稳定 PyPI 0.5.1 不含本功能。下载与 Python/平台匹配的文件后，
-执行 `python -m pip install /path/to/downloaded.whl`。
-CUDA 接口另需 `python -m pip install 'torch>=2.4'` 及兼容的 NVIDIA 驱动。
-Linux 预览包目标计算能力为 12.0，已在 RTX 5090 验证。
-macOS 面波接口当前使用 CPU，包内 Metal 后端用于点源格林函数。
-
-有完整源码访问权的维护者也可按下面的方式构建。
-
-这是本工作区新增的源码功能，已有 PyPI 0.5.1 不包含它。在源码根目录安装：
-
 ```sh
-python -m pip install '.[surface]' \
-  -Ccmake.define.GRTM_ENABLE_CUDA=ON \
-  -Ccmake.define.CMAKE_CUDA_ARCHITECTURES=120
+python -m pip install --only-binary=:all: "seismicx-grtm[surface]==0.7.0"
+python -m grtm --info
 ```
 
-`120` 是验证使用的 RTX 5090 架构；其他 GPU 应选择相应架构。编译需要支持该架构的 CUDA Toolkit / nvcc。非标准工具链可设置 `CMAKE_CUDA_COMPILER` 和 `CUDAToolkit_ROOT`。CPU 源码安装用 `python -m pip install .`，macOS 可加 `-Ccmake.define.GRTM_ENABLE_METAL=OFF`；CPU 的 NumPy 接口不要求 PyTorch。
+Linux/WSL x86_64 安装包包含 CPU 与 CUDA 12.8，支持 SM80、86、89、90、120。Apple Silicon 安装包包含 CPU 与 Metal。NumPy 正演默认使用 CPU，张量接口需要与设备匹配的 PyTorch。
 
 ```python
 import numpy as np
@@ -142,9 +130,12 @@ print(m.grad)  # [layer, top/Vp/Vs/rho]
 
 ## 寻根、缺失模态及适用范围
 
+Rayleigh 求根遇到病态括区时会尝试其他层界面。每次重试在同一界面计算两端符号和完整复数残差。群速度和灵敏度在收敛根处选择条件更好的界面，并在该界面上统一计算隐式导数。
+
 - 仅支持水平、各向同性、弹性固体，要求正密度、Vs>0、Vp>$\sqrt{4/3}$ Vs；不包含水层、复速度衰减或泄漏模态。
 - 搜索截断在半空间 Vs 以下。半空间上的均匀固体有 Rayleigh 基阶，没有 Love 模态；缺失模态是正常物理结果。
 - `dc` 是速度搜索最大基础间距，默认原生单位为 0.005 km/s，SI 下对应 5 m/s。它不控制敏感核差分。附加网格按每层垂直慢度加密，处理紧贴层内 Vs 的模态；小规模网格规划和排序在主机端完成，频散函数、寻根细化和导数都在所选后端计算。
+- 若 Rayleigh 模型的有限埋藏层出现 Vs 向下减小，CPU 和 CUDA 会额外用试探方程的导数检查同号速度区间。若区间内极值两侧均异号，分别验证两侧的根，再按相速度升序编号。这会增加这类模型的寻根开销，适用于 `auto`、`scan` 的相速度和群速度计算。
 - `root_tolerance` 默认对应 $10^{-10}$ km/s；还检查归一化频散残差，不能仅凭区间缩小把极点当根。
 - 默认 `missing="raise"`；高阶模态会随周期截止，可设 `missing="nan"`，检查 `valid` 并保留周期对齐。不得把缺失值替换成零或均值。
 
@@ -224,6 +215,6 @@ RTX 5090、Threadripper PRO 3955WX，32 层、12 周期、16 模型、Rayleigh �
 最新结果见[三类正演与微分的 CPU/CUDA 测试报告](PERFORMANCE_0.6.0.dev4.zh-CN.md)。
 上方 0.6.0.dev3 数据属于优化前的历史结果。
 
-`search="auto"` 从同一 GRTM 特征矩阵推导五分量实数试探算子，使用有括区保护的插值和原复数方程验证，保持原根容差。Rayleigh 变分下界用于跳过无根速度范围。CPU 续接仅用于温和、正常递增结构与密集周期；低速层、强突变、高阶模态和稀疏周期保留完整搜索。`search="scan"` 保留原复数全扫描，便于独立复核。
+`search="auto"` 从同一 GRTM 特征矩阵推导五分量实数试探算子，使用有括区保护的插值和原复数方程验证，保持原根容差。Rayleigh 变分下界用于跳过无根速度范围。CPU 续接仅用于温和、正常递增结构与密集周期；低速层、强突变、高阶模态和稀疏周期保留完整搜索。`search="scan"` 使用复数方程取符号和细化根，也会对埋藏低速层做区间极值检查。
 
 群速度使用实数 GRTM 递推的解析 log-c/log-T 导数，不使用频率差分；病态状态回退到原复数实现。模型敏感核保留原复数双数/超双数实现。CPU 默认 `threads=1`，`threads=16` 并行不同模型及其核；CUDA 计算始终在 GPU 执行。

@@ -3,7 +3,7 @@
 Paths below identify components of the separately maintained implementation;
 those source files are not included in this community documentation repository.
 
-SeismicX GRTM 0.5.1 is distributed under the SeismicX GRTM Research and
+SeismicX GRTM 0.7.0 is distributed under the SeismicX GRTM Research and
 Noncommercial License 1.0 (see LICENSE), as selected by the project owner.
 The C mathematical sources retain their existing author attributions, including
 Yu Ziye and Cangye. This release does not change independently granted

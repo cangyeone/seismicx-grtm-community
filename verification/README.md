@@ -1,61 +1,18 @@
-# Release verification
+# SeismicX GRTM 0.7.0 verification
 
-Latest preview · [dev18 installed-wheel checks](preview-0.6.0.dev18/verification.json) · [Wheel manifest](preview-0.6.0.dev18/wheel-manifest.json) · [CUDA kernel entries](preview-0.6.0.dev18/cuda-architectures.json)
+[Wheel manifest](0.7.0/wheel-manifest.json) · [Test results](0.7.0/verification.json) · [CUDA kernel coverage](0.7.0/cuda-architectures.json) · [SHA-256](../downloads/SHA256SUMS-0.7.0)
 
-Previous preview · [dev17 installed-wheel checks](preview-0.6.0.dev17/verification.json) · [Wheel manifest](preview-0.6.0.dev17/wheel-manifest.json) · [Dispersion timings](preview-0.6.0.dev17/performance.json)
+We installed all ten wheels on their matching CPython interpreters. Each installation reported 0.7.0 and ran a Green function example on CPU and its native GPU backend. Each wheel contains 37 compiled extensions and three bytecode entry points. Package contents and RECORD hashes were checked separately for each wheel.
 
-Previous preview · [dev16 installed-wheel checks](preview-0.6.0.dev16/verification.json), [CCF timings and errors](preview-0.6.0.dev16/performance.json), [report](../docs/PERFORMANCE_0.6.0.dev16.md).
+| Platform | Python versions tested for CPU/GPU forward modelling | Full suite on CPython 3.13 | Passed | Skipped | Failed |
+|---|---|---|---:|---:|---:|
+| Apple M4 Max | 3.10–3.14 | Metal and PyTorch MPS | 205 | 44 | 0 |
+| Linux x86_64, RTX 5090 | 3.10–3.14 | CUDA with PTX JIT disabled | 237 | 12 | 0 |
 
-Previous binary preview: [0.6.0.dev15 installed-wheel validation](preview-0.6.0.dev15/verification.json), [artifact manifest](preview-0.6.0.dev15/wheel-manifest.json), [processing guide](../docs/DATA_PROCESSING.md). Both builds use CPython 3.13. The stable and earlier-preview results below remain historical.
+The suites each discovered 249 cases. Skips depend on available backends and optional dependencies. All five Linux wheels meet the `manylinux_2_31_x86_64` tag. Each contains the same 68 CUDA kernel entries for SM80, SM86, SM89, SM90 and SM120. Hardware execution was tested on the RTX 5090. The other four NVIDIA targets were checked with `cuobjdump`.
 
-Physical CUDA TauP 0.1.0: [binary and numerical verification](cuda-taup-0.1.0/) · [report](../docs/CUDA_TAUP.md). This is separate from the GRTM Green/RF/dispersion releases.
+For a three-model FP64 batch, the largest relative L2 difference between CPU and CUDA was 1.61 × 10⁻¹⁰ or less across Green functions, receiver functions, second-overtone phase and group velocities, and their gradients. CUDA outputs matched the previous multi-architecture build for all eight comparisons.
 
-Historical measurements (2026-10-21): [batch latency/throughput report](../docs/BATCH_SCALING_20261021.md),
-[raw results and representative batch-versus-single checks](batch-scaling-20261021/),
-and [executed English/Chinese batch-guide examples](batch-scaling-20261021/documentation-examples-20261021.json).
-These use the unchanged dev4 binary.
+For 32 Feidong station pairs and 49 periods, MPS FP32 and CUDA FP64 gave identical quality flags and accepted 491 phase and 379 group picks. Maximum absolute differences were 5.84 × 10⁻⁶ km/s for phase velocity and 7.04 × 10⁻⁵ km/s for group velocity. The synthetic correlation and picking test passed on NumPy CPU, PyTorch CPU, MPS and CUDA, including selective NPZ output.
 
-Historical preview: [0.6.0.dev4 binary/device checks](preview-0.6.0.dev4.json),
-[forward and derivative measurements](performance-0.6.0.dev4/), and the
-[CPU/CUDA report](../docs/PERFORMANCE_0.6.0.dev4.md).
-All 13 published dev4 assets match the audited file sizes and SHA-256 digests;
-see [publication verification](performance-0.6.0.dev4/publication.json).
-
-## Stable release 0.5.1
-
-All ten CPython 3.10–3.14 wheels passed package-content, license, checksum and
-metadata checks, plus CPU interface/numerical regression tests. Every wheel had
-25 passing tests and 9 explicit GPU/optional-framework skips in its build environment.
-
-| Installed binary | Device tests | Scope |
-|---|---|---|
-| macOS arm64, Python 3.14 | 32 passed, 2 skipped | Apple M4 Max, CPU/Metal, PyTorch MPS and JAX callbacks; CUDA skipped |
-| Linux x86_64, Python 3.13 | 29 passed, 5 skipped | RTX 5090 native CUDA, CPU, CPU PyTorch/JAX adapters; Metal skipped |
-
-After publication, the package was reinstalled from PyPI on both machines.
-CPU/Metal and CPU/CUDA calculations passed smoke comparisons. Those small-model
-errors are diagnostic examples, not accuracy guarantees for arbitrary models.
-All ten PyPI wheel hashes were checked against the validated files; no source
-archive was uploaded. The GitHub Release assets use these same files.
-
-- [Executed documentation examples](documentation-examples.json): forward, batch, Jacobian/VJP, CLI, RF inversion, PyTorch/JAX, and Metal/MPS on the installed 0.5.1 package.
-- [Release summary](release-0.5.1.json)
-- [Mac public-install smoke result](macos-public-smoke.json)
-- [Linux public-install smoke result](linux-public-smoke.json)
-- [Binary checksums](../downloads/SHA256SUMS)
-- [Scientific limits](../docs/NUMERICAL_NOTES.md)
-
-Only two plain Python files remain inside a wheel: public imports and the CLI
-entry point. The eleven implementation modules are compiled extensions. Native
-implementation sources and headers are omitted; Metal shaders are precompiled.
-This prevents direct delivery of implementation source, but does not make
-machine code impossible to reverse engineer.
-
-## Research preview verification
-
-[0.6.0.dev1](preview-0.6.0.dev1.md) has its own binary-content audits and
-installed-package tests. The counts above remain the historical 0.5.1 results.
-
-## Complete-method preview 0.6.0.dev3
-
-Ten compiled wheels passed package audits and installed CPU CI tests. Actual-device checks cover Apple M4 Max and both RTX 5090 GPUs; exact counts and the resolved legacy-fixture rerun are recorded in the [release verification](preview-0.6.0.dev3.json). The [timing report](../docs/SURFACE_WAVE_BENCHMARKS.md) reports pure CPU and dispersion-only results separately from complete kernels.
+[Earlier verification reports](https://github.com/cangyeone/seismicx-grtm-community/blob/bfcccd1c7eab33bf344aa383b9f772493066d605/verification/README.md) · [Installation](../docs/INSTALLATION.md) · [中文安装](../docs/INSTALLATION.zh-CN.md)

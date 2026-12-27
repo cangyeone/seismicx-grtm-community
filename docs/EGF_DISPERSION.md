@@ -55,7 +55,7 @@ Independent implementation of the time- and frequency-domain methods in [EGFAnal
 
 ## Feidong example
 
-`grtm.dispersion_io.read_egf(path)` reads two lon/lat/[elevation in m] headers followed by lag, causal and acausal columns. It returns `waveforms`, `dt`, `distance_km` and `stations`. See the [wheel guide](PREVIEW_0.6.0.dev17.md) for installation and file input.
+`grtm.dispersion_io.read_egf(path)` reads two lon/lat/[elevation in m] headers followed by lag, causal and acausal columns. It returns `waveforms`, `dt`, `distance_km` and `stations`. See the [wheel guide](INSTALLATION.md) for installation and file input.
 
 The benchmark uses the two regional mean curves, 32 pairs, 49 periods and 701 speeds. Each row compares the GPU with four PyTorch CPU threads on the same host and at the same precision. Median of seven synchronized calls after three warmups, from resident correlations to both images and both QC-filtered curves, excluding I/O and transfers.
 
@@ -65,4 +65,4 @@ The benchmark uses the two regional mean curves, 32 pairs, 49 periods and 701 sp
 | Threadripper PRO 3955WX / RTX 5090 FP32 | 70.69 / 42.80 | 1.65× | 378.52 / 43.43 | 8.72× |
 | M4 Max / MPS FP32 | 44.47 / 18.70 | 2.38× | 288.46 / 35.81 | 8.06× |
 
-All three comparisons gave identical QC codes. The largest CPU/GPU velocity differences for 32 pairs were 1.11×10⁻¹³ km/s on CUDA FP64 and 8.68×10⁻⁵ km/s on MPS FP32. Across 25 upstream image pairs the median Pearson correlations were 0.99999999 for group and 0.9720 for phase, with minima of 0.99999974 and 0.6405. Short-period phase images vary with the selected group window. The upstream example used SNR 0 and GRTM used 5. GRTM kept 379 group and 491 phase points. Of 495 group and 513 phase reference picks, 269 and 278 were accepted by both, with median absolute differences of 0.00146 and 0.00151 km/s. This measures agreement with the upstream picks. [Installed wheel tests](../verification/preview-0.6.0.dev17/verification.json) · [Benchmark results](../verification/preview-0.6.0.dev17/performance.json)
+All three comparisons gave identical QC codes. The largest CPU/GPU velocity differences for 32 pairs were 1.11×10⁻¹³ km/s on CUDA FP64 and 8.68×10⁻⁵ km/s on MPS FP32. Across 25 upstream image pairs the median Pearson correlations were 0.99999999 for group and 0.9720 for phase, with minima of 0.99999974 and 0.6405. Short-period phase images vary with the selected group window. The upstream example used SNR 0 and GRTM used 5. GRTM kept 379 group and 491 phase points. Of 495 group and 513 phase reference picks, 269 and 278 were accepted by both, with median absolute differences of 0.00146 and 0.00151 km/s. This measures agreement with the upstream picks. [Installed wheel tests](../verification/0.7.0/verification.json) · [Benchmark results](../verification/preview-0.6.0.dev17/performance.json)

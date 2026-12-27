@@ -13,19 +13,12 @@ dev7 的解析伴随、CUDA 反向 AD/FFT 和 Levin 联合波形/JVP 更新见[�
 
 ## 安装和后端
 
-```bash
-pip install .                       # C / CPU；macOS 默认同时编入 Metal
-pip install '.[torch,jax]'           # 可选框架依赖
-pip install . -Ccmake.define.GRTM_ENABLE_CUDA=ON \
-  -Ccmake.define.CMAKE_CUDA_ARCHITECTURES=120
+```sh
+python -m pip install --only-binary=:all: "seismicx-grtm==0.7.0"
+python -m grtm --info
 ```
 
-CUDA 构建需要 NVIDIA CUDA toolkit。`Solver(backend="cuda")` 显式选择 GPU；
-CPU wheel 在无 GPU 的机器上独立使用。CUDA wheel 同时含 CPU 后端，GPU 错误会直接抛出。
-NumPy 是基本依赖，导入 `grtm` 不会导入 Torch/JAX。框架自身支持的 Python 版本由其发行版决定。
-远程 RTX 5090 对应 architecture 120；其他 GPU 应选择其实际架构。
-macOS 可选 `Solver(backend="metal")` 或 `"mps"`，二者选择同一个自定义混合 Metal 引擎。
-主机 FP64 层间传播与 GPU 浮点对积分的分工、PyTorch MPS 张量及实测见 [APPLE_METAL.md](APPLE_METAL.zh-CN.md)。
+Linux/WSL x86_64 安装包包含 CPU 与 CUDA 12.8，支持 SM80、86、89、90、120。Apple Silicon 安装包包含 CPU 与 Metal。NumPy 正演默认使用 CPU，张量接口需要与设备匹配的 PyTorch。
 
 ## 模型、震源、坐标与单位
 
@@ -147,9 +140,9 @@ layer_gradient, source_gradient = op.vjp(layers, mt, cotangent)
 常规频率采用 double，准静态病态频率采用 long double；线程内复用工作区。
 应力梯度同时包含位移导数和接收层本构参数的直接导数。
 
-0.6.0.dev1 开发版还提供一次方向积分的 `jvp()`、`linearize()` 及 PTAM=0 时的
-原生反向 `vjp_method="adjoint"`，详见[预览版接口指南](RESEARCH_PREVIEW.zh-CN.md)。
-PyPI 0.5.1 仍使用原有逐参数切线 VJP；新版 `auto` 在支持时对至少 8 个所选参数使用反向算法。
+0.7.0还提供一次方向积分的 `jvp()`、`linearize()` 及 PTAM=0 时的
+原生反向 `vjp_method="adjoint"`，详见[微分接口指南](RESEARCH_PREVIEW.zh-CN.md)。
+ `auto` 在支持时对至少 8 个所选参数使用反向算法。
 
 `method="finite_difference"` 是显式可选的中心差分方法，每个参数两次求解。
 `relative_step` 默认 1e-3，`absolute_step` 默认 0，h=max(|p| relative_step, absolute_step)。
@@ -219,7 +212,7 @@ grad_earth, grad_source = jax.grad(
 JAX 默认导数 callback 构造稠密 Jacobian，内存为 O(output_cells × L × 6)，未选列仍占据数组位置。
 0.6 开发版增加 `derivative_mode="vjp"`，提供无完整 Jacobian 的一阶反向模式；
 该模式不支持 `jvp`/`jacfwd`。固定优化网格的构造参数 `grid=` 见[新指南](RESEARCH_PREVIEW.zh-CN.md)。
-PyPI 0.5.1 中，很大的输出建议 NumPy/PyTorch 的 VJP。不要假设 JAX vmap 将模型融合成 GPU kernel。
+很大的输出建议 NumPy/PyTorch 的 VJP。不要假设 JAX vmap 将模型融合成 GPU kernel。
 
 框架机制参考：[PyTorch 自定义 autograd](https://docs.pytorch.org/docs/stable/notes/extending.html)、
 [JAX callbacks](https://docs.jax.dev/en/latest/notebooks/external_callbacks.html)、

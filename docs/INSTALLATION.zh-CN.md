@@ -1,62 +1,86 @@
-# 安装与后端选择
+# SeismicX GRTM 0.7.0 安装与后端选择
 
-[English](INSTALLATION.md) | 简体中文 | [首页](../README.zh-CN.md)
+[English](INSTALLATION.md) · [PyPI](https://pypi.org/project/seismicx-grtm/0.7.0/) · [GitHub 二进制包](https://github.com/cangyeone/seismicx-grtm-community/releases/tag/v0.7.0) · [校验和](../downloads/SHA256SUMS-0.7.0)
 
-多架构 CUDA、观测频散、白化与互相关请安装 [0.6.0.dev18 编译预览版](PREVIEW_0.6.0.dev18.zh-CN.md)，适用于 CPython 3.13。下方的稳定版安装说明对应 0.5.1。
-
-使用 Python 3.10–3.14 的虚拟环境：
+支持标准 CPython 3.10–3.14。下方命令固定为 0.7.0。如需自动升级到最新正式版，可将包名改为 `seismicx-grtm` 并加上 `--upgrade`。
 
 ```sh
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install seismicx-grtm==0.5.1
-python -m pip check
+python -m pip install --only-binary=:all: "seismicx-grtm==0.7.0"
 python -m grtm --info
 ```
 
-发行名为 `seismicx-grtm`，导入名为 `grtm`。不要通过安装同名的其他 `grtm` 包获取本程序。
-支持 Apple Silicon macOS 11+ 和 Linux/WSL x86_64、glibc 2.28+。
-不提供原生 Windows、Intel Mac、Linux ARM、PyPy 或自由线程 CPython wheel。
-例如 `cp312-cp312` 文件只对应 CPython 3.12；pip 会自动选择适配文件。
+| 发行平台 | 原生计算库 | 噪声处理和频散提取 |
+|---|---|---|
+| Linux / WSL x86_64，glibc ≥ 2.31 | CPU，CUDA 12.8 | NumPy CPU，PyTorch CPU/CUDA FP32、FP64 |
+| Apple Silicon，macOS 11+ | CPU，Metal | NumPy CPU，PyTorch CPU FP32、FP64 和 MPS FP32 |
 
-可选依赖：
+NumPy 数组可直接使用 CPU。使用张量时，请另外安装适配设备的 PyTorch，并确认 CUDA 或 MPS 可用。macOS 11 是 wheel 的最低系统标记，MPS 还需要系统和 PyTorch 的支持。基于 PyTorch 的观测频散处理使用张量所在设备。原生格林函数、接收函数和速度模型频散正演各自有独立的设备限制。
+
+## 可选依赖与离线安装
+
+NumPy 即可运行 CPU 正演。`rf` 增加 SciPy，`bayes` 用于联合反演。张量处理需安装与系统和设备匹配的 PyTorch。检查 `torch.cuda.is_available()` 或 `torch.backends.mps.is_available()`。Apple Silicon 的原生 `metal` 求解器由 CPU 和 GPU 协同计算。MPS 张量使用 FP32。
+
+在与目标机器操作系统、架构和 Python 版本一致的联网机器上下载依赖。复制 `wheelhouse` 到目标机器后，执行第二条命令。
 
 ```sh
-python -m pip install 'seismicx-grtm[rf]==0.5.1'
-python -m pip install 'seismicx-grtm[torch,jax]==0.5.1'
+python -m pip download --only-binary=:all: -d wheelhouse seismicx-grtm==0.7.0
+python -m pip install --no-index --find-links=wheelhouse seismicx-grtm==0.7.0
 ```
 
-NumPy 是基本依赖，`rf` 添加反演所需 SciPy；合成与 H–κ 叠加不要求 SciPy。
-PyTorch/JAX GPU 版另有自身的驱动和运行时要求。
+## Linux / WSL 的 CUDA 设备
+
+五种架构共用一个 wheel。使用兼容 CUDA 12.8 的 NVIDIA 驱动，无需本地安装 nvcc。WSL 需在 Windows 宿主机安装支持 WSL 的驱动。计算能力对应关系见 [NVIDIA 设备表](https://developer.nvidia.com/cuda/gpus)。
+
+| 显卡示例 | 机器码 | 检查范围 |
+|---|---|---|
+| A100 | SM80 | 内核入口 |
+| RTX 3090 | SM86 | 内核入口 |
+| RTX 4090 | SM89 | 内核入口 |
+| H100 | SM90 | 内核入口 |
+| RTX 5090 | SM120 | 内核入口和实机测试 |
+
+运行 `python -m grtm --info`，`cuda_architectures` 应为 `80-real;86-real;89-real;90-real;120`。五个目标均有原生机器码，SM120 还包含 PTX。此字段表示安装包内容。调用 `grtm.Solver(backend="cuda")` 后执行计算时，由驱动选择对应机器码。
+
+格林函数、接收函数、频散及其微分和两种稳健寻根程序均已[逐个检查](../verification/0.7.0/cuda-architectures.json)。RTX 5090 实机测试关闭了 PTX 即时编译。独立的 CUDA TauP 包按自己的版本发布。
+
+### 在本机确认 CUDA 执行
+
+在 Linux/WSL 运行下面的最小算例。它用同一个模型比较两种后端的格林函数频谱，输出版本号、实际后端和相对 L2 误差。仅需 NumPy 和本包。多卡主机可先设置 `CUDA_VISIBLE_DEVICES`，程序使用首张可见显卡。
 
 ```python
 import grtm
-print(grtm.available_backends())
-solver = grtm.Solver(backend="cpu")
-# solver = grtm.Solver(backend="cuda")
-# solver = grtm.Solver(backend="mps")
+import numpy as np
+
+model = grtm.example_model()
+model.update(log2_samples=5, dt=0.2, distances=[10., 30.], t0=[0., 0.])
+cpu = grtm.Solver(backend="cpu").compute(model, threads=2)
+gpu = grtm.Solver(backend="cuda").compute(model, device=0, threads=2)
+err = np.linalg.norm(gpu["spectrum"] - cpu["spectrum"]) / np.linalg.norm(cpu["spectrum"])
+assert gpu["backend"] == "cuda" and err < 1e-9
+print(grtm.__version__, gpu["backend"], err)
 ```
 
-默认 CPU，`c` 为别名。Apple wheel 同时包含 Metal，`metal`、`mps`、`apple` 是同一引擎。
-Linux wheel 同时包含 CPU 和 CUDA，不需要替换两个不同的发行包。
-`available_backends()` 只说明包内有该引擎，不保证当前设备可执行；失败会报错，不会静默回退。
+## 从台站对记录提取
 
-CUDA wheel 包含静态链接的 CUDA 12.8 运行时，安装不需要 toolkit 或 nvcc。
-[dev18](PREVIEW_0.6.0.dev18.zh-CN.md) 包含 SM80、86、89、90 和 120，需兼容 CUDA 12.8 的驱动。旧稳定版 0.5.1 只包含 SM120。
-WSL 需要 Windows 主机驱动提供 GPU 访问。CPU 使用不需要 NVIDIA 显卡或驱动。
-Apple wheel 内含预编译 Metal 库，安装使用不需要 Xcode 或 shader 编译器；已测 M4 Max。
+`pair.dat` 为 [EGFAnalysisTimeFreq](https://github.com/ShaoboYang-USTC/EGFAnalysisTimeFreq) 的双站互相关文本文件。通过 `grtm.noise_cross_correlation` 生成的双侧互相关可直接传入提取接口。输入经验格林函数时指定 `kind="egf"`。速度单位为 km/s，距离为 km，时间为 s。
 
-离线下载见[文件列表](../downloads/README.md)，与 PyPI 文件完全相同。
-请核对 [SHA256SUMS](../downloads/SHA256SUMS)。离线机器还需 NumPy 和所选可选依赖；
-可在相同系统/Python 的联网机器上用 `pip download --only-binary=:all: --dest wheelhouse` 准备依赖。
+```python
+import numpy as np
+import torch
+import grtm
+from grtm.dispersion_io import read_egf, save_dispersion, load_dispersion
 
-GitHub 自动的 “Source code” ZIP/TAR 只有此仓库的文档和数据；安装请选择 `.whl`。
-没有源码自动构建回退。若之前安装过 `grtm-green`，先卸载旧发行包，避免同一导入目录冲突。
+pair = read_egf("pair.dat")
+device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+x = torch.as_tensor(pair["waveforms"], device=device, dtype=torch.float32)
+out = grtm.extract_dispersion(x, pair["dt"], pair["distance_km"],
+                              np.linspace(.2, 5., 49), np.linspace(.5, 4., 701))
+save_dispersion("pair.npz", out, images="both")
+data = load_dispersion("pair.npz")
+```
 
-当前预览版还包含面波、半解析核及整合 RF/HMC 接口，参见顶部预览版安装说明。
+`images` 可选 `both`、`phase`、`group` 或 `none`。群速度和相速度分别用 `group_valid` 和 `phase_valid` 筛选，拒绝点保留为 NaN。无参考时检查 `phase_cycle_risk`，建议使用区域相速度曲线约束整周选择。默认要求信号窗后有至少两个周期的噪声，最少连续 4 个有效周期。
 
-## 研究预览版
+[完整接口与性能](EGF_DISPERSION.zh-CN.md) · [互相关](NOISE_CORRELATION.zh-CN.md) · [白化](DATA_PROCESSING.zh-CN.md) · [安装包实测](../verification/0.7.0/verification.json)
 
-[0.6.0.dev1 安装与接口指南](RESEARCH_PREVIEW.zh-CN.md)。该 GitHub 预览版
-与上面的 PyPI 0.5.1 稳定版分开安装。
+本版还包含低速层 Rayleigh 寻根改进。每个 wheel 含 37 个编译扩展和 3 个入口字节码文件，不含 Python、C/C++、CUDA 或 Metal 实现源码。仅发布 wheel，不发布 sdist。科研非商业许可不变。

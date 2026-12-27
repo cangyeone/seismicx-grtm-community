@@ -5,8 +5,7 @@
 `grtm.noise_cross_correlation` processes real recordings shaped
 `[..., station, sample]`. All leading dimensions are independent model, day or
 record batches. It supports NumPy CPU and PyTorch CPU/CUDA float32/float64;
-NumPy integer input is promoted to float64. Dev17 supports MPS float32. Half precision is unsupported.
-This API is introduced in **0.6.0.dev16**; dev15 only contains whitening.
+NumPy integer input is promoted to float64. The 0.7.0 release supports PyTorch MPS float32. Half precision is unsupported.
 
 ```python
 import torch
@@ -123,7 +122,7 @@ are arrays/tensors on the same device. `nfft`, window/step lengths,
 ## Device residency, gradients and memory
 
 All numerical processing, gap masks, FFTs, pair products, reductions, PWS and
-gradients stay on the input CPU/CUDA/MPS device. There is no CUDA-to-CPU fallback.
+gradients stay on the input CPU/CUDA/MPS device. There is no automatic CPU fallback.
 Lists/NumPy arrays supplied as pair indices or weights are copied once to CUDA;
 tensor indices and weights must already match the record device.
 Default validation can synchronize scalars for finiteness, pair bounds and

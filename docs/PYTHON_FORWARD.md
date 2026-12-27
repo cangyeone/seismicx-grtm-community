@@ -14,15 +14,11 @@ Distribution: `seismicx-grtm`; import and CLI: `grtm`. See the [installation gui
 ## Installation and backends
 
 ```sh
-pip install .                       # C; macOS also builds Metal
-pip install '.[torch,jax]'           # Optional framework dependencies
-pip install . -Ccmake.define.GRTM_ENABLE_CUDA=ON \
-  -Ccmake.define.CMAKE_CUDA_ARCHITECTURES=120
+python -m pip install --only-binary=:all: "seismicx-grtm==0.7.0"
+python -m grtm --info
 ```
 
-CUDA needs an NVIDIA toolkit at build time. Select it with `Solver(backend="cuda")`; C-only wheels work without a GPU. CUDA wheels also include C and report GPU failures. Importing `grtm` needs NumPy and does not import Torch/JAX. Framework Python support follows their respective distributions. Architecture `120` is for RTX 5090.
-
-On macOS, `"metal"`, `"mps"`, and `"apple"` select the same custom hybrid engine. See [Apple Metal](APPLE_METAL.md) for precision, MPS tensors, and measurements.
+Linux/WSL x86_64 wheels include CPU and CUDA 12.8 for SM80, SM86, SM89, SM90 and SM120. Apple Silicon wheels include CPU and Metal. NumPy forward modelling defaults to CPU. Tensor APIs require a compatible PyTorch build.
 
 ## Models, sources, coordinates, and units
 
@@ -119,10 +115,9 @@ Default **`method="analytic"`** uses first-order tangent code generated from the
 
 For `jacobian()`, each selected structural parameter runs one tangent integral. Linear moment-tensor derivatives reuse basis functions. Regular frequencies use double, ill-conditioned quasistatic frequencies use long double, and workspaces are reused within threads. Stress derivatives also include direct receiver-layer constitutive derivatives.
 
-Development 0.6.0.dev1 also provides a single-integral directional `jvp()`,
+Version 0.7.0 also provides a single-integral directional `jvp()`,
 `linearize()`, and native reverse `vjp_method="adjoint"` for PTAM=0. See
-[the preview API guide](RESEARCH_PREVIEW.md). PyPI 0.5.1 uses the
-previous streamed tangent VJP; the new version's `auto` policy selects the
+[the differentiation guide](RESEARCH_PREVIEW.md). The `auto` policy selects the
 adjoint for at least eight selected parameters when supported.
 
 Optional `method="finite_difference"` uses two solves per parameter. Default `relative_step=1e-3`, `absolute_step=0`, with h=max(|p| relative_step, absolute_step). `check_step=True` adds an independent h/2 central-difference check, incurring additional solves. `relative_change` measures consistency, not physical integration error. Analytic `steps` are zero. Unselected parameters and the fixed first interface depth return zero, indicating they were not differentiated.
@@ -175,6 +170,6 @@ grad_earth, grad_source = jax.grad(
 
 `pure_callback` + `custom_jvp` supports jit, first-order grad/JVP/jacfwd, sequential-callback vmap, and explicit Earth batches. `grtm.jax.strike_dip_rake()` preserves angle gradients. This is not an XLA-native solver and does not differentiate geometry, dt, STF configuration, or higher orders. The application controls JAX precision; the package does not change global settings.
 
-The default JAX derivative callbacks construct dense Jacobians with O(output_cells × L × 6) memory, including unselected column positions. Development 0.6 offers `derivative_mode="vjp"` for matrix-free first-order reverse mode, with no `jvp`/`jacfwd` support in that mode. Its [API guide](RESEARCH_PREVIEW.md) also explains constructor-level `grid=` for a fixed optimization map. In PyPI 0.5.1, prefer NumPy/PyTorch VJP for large outputs. vmap does not fuse models into one GPU kernel.
+The default JAX derivative callbacks construct dense Jacobians with O(output_cells × L × 6) memory, including unselected column positions. Version 0.7.0 offers `derivative_mode="vjp"` for matrix-free first-order reverse mode, with no `jvp`/`jacfwd` support in that mode. Its [API guide](RESEARCH_PREVIEW.md) also explains constructor-level `grid=` for a fixed optimization map. Prefer NumPy/PyTorch VJP for large outputs. vmap does not fuse models into one GPU kernel.
 
 References: [PyTorch custom autograd](https://docs.pytorch.org/docs/stable/notes/extending.html), [JAX callbacks](https://docs.jax.dev/en/latest/notebooks/external_callbacks.html), [custom JVP](https://docs.jax.dev/en/latest/301/custom-jvp-vjp.html), and [Pyrocko NED moment tensors](https://pyrocko.org/docs/current/library/examples/moment_tensor.html).

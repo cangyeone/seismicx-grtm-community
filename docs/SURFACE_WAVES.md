@@ -11,26 +11,14 @@ English | [简体中文](SURFACE_WAVES.zh-CN.md)
 
 `SurfaceWave` extends this project's GRTM eigenmatrices, interface continuity and decaying half-space conditions. Native CPU and CUDA implementations share FP64/complex128 mathematics. Production calculations do not import disba or perturb/re-solve the model once per parameter.
 
-## Build and use
-
-This feature is available in the
-[0.6.0.dev4 binary preview](https://github.com/cangyeone/seismicx-grtm-community/releases/tag/v0.6.0.dev4),
-not in stable PyPI 0.5.1. Download the wheel matching your Python/platform and
-install that exact file with `python -m pip install /path/to/downloaded.whl`.
-CUDA calls require PyTorch (`python -m pip install 'torch>=2.4'`) and a compatible
-NVIDIA driver. Linux preview wheels target compute capability 12.0, tested on
-RTX 5090. macOS surface-wave calls currently use CPU; Metal support in the
-package applies to point-source Green functions.
-
-Maintainers with implementation-source access can build instead:
+## Install and run
 
 ```sh
-python -m pip install '.[surface]' \
-  -Ccmake.define.GRTM_ENABLE_CUDA=ON \
-  -Ccmake.define.CMAKE_CUDA_ARCHITECTURES=120
+python -m pip install --only-binary=:all: "seismicx-grtm[surface]==0.7.0"
+python -m grtm --info
 ```
 
-Architecture 120 is the tested RTX 5090 target; select the appropriate CUDA architecture for another GPU. CPU builds use `pip install .` and do not require Torch for NumPy calls. CUDA requires Torch and the native library, and never silently falls back to CPU.
+Linux/WSL x86_64 wheels include CPU and CUDA 12.8 for SM80, SM86, SM89, SM90 and SM120. Apple Silicon wheels include CPU and Metal. NumPy forward modelling defaults to CPU. Tensor APIs require a compatible PyTorch build.
 
 ```python
 import numpy as np
@@ -85,9 +73,13 @@ Tensor velocities from `phase_velocity`, `group_velocity` or `dispersion` suppor
 
 ## Modal discovery and limitations
 
+Rayleigh refinement retries a poorly conditioned bracket at alternate layer interfaces. Each retry uses one interface for both endpoint signs and the full complex residual check. Group velocity and sensitivity calculations choose a well-conditioned interface at the converged root and use it consistently for the implicit derivatives.
+
 Mode 0 is fundamental; higher modes are roots ordered by phase speed at each input period. Period order is preserved. Searches stop below half-space Vs. A homogeneous solid half-space has a Rayleigh mode and no Love mode. Missing/unresolved modes raise by default; `missing="nan"` retains periods and a validity mask.
 
 The default base spacing `dc` corresponds to 0.005 km/s (5 m/s for SI). Per-layer vertical-slowness grids additionally resolve modes accumulating next to material speeds in thick/short-period layers. `dc` is a search setting, not a differentiation increment. Root tolerance defaults to 1e-10 km/s, with an additional normalized residual check. `max_grid_points=20001` bounds allocations and can be increased explicitly.
+
+For Rayleigh models with a shear-velocity decrease into a finite buried layer, CPU and CUDA also check same-sign cells for an interior extremum using the trial derivative. A sign change on each side of that extremum yields two candidates. The complex equation verifies each candidate before it enters the ascending mode count. This check costs extra work for those profiles and is used by both `auto` and `scan`, for phase and group velocity.
 
 Halve dc to inspect close higher modes and check continuity under model changes. Near cutoff, root multiplicity or exactly critical modal bases, ordinary derivatives may be ill-conditioned or undefined. Exactly critical bases use a tiny deterministic limiting displacement. Finite sampling is not a proof that all modes have been counted. A small residual alone does not guarantee correct modal identity.
 
@@ -172,6 +164,6 @@ See the [B1/16/64/256 scaling sweep](BATCH_SCALING_20261021.md) and
 `SurfaceWave` has native CUDA model batching; its throughput ratios differ
 from both single-call latency and acceleration against CPU model workers.
 
-`search="auto"` derives a five-component real trial operator from the same GRTM eigenmatrix. Safeguarded interpolation is followed by an original complex sign bracket and residual check. The requested root tolerance is unchanged. A Rayleigh variational lower bound skips a root-free range. CPU continuation is restricted to moderate, normally graded profiles and dense periods; LVZs, strong jumps, higher modes and sparse periods retain full discovery. `search="scan"` retains the original complex full-scan reference.
+`search="auto"` derives a five-component real trial operator from the same GRTM eigenmatrix. Safeguarded interpolation is followed by an original complex sign bracket and residual check. The requested root tolerance is unchanged. A Rayleigh variational lower bound skips a root-free range. CPU continuation is restricted to moderate, normally graded profiles and dense periods; LVZs, strong jumps, higher modes and sparse periods retain full discovery. `search="scan"` uses complex signs and refinement, with the same interior-extremum check for buried Rayleigh low-velocity layers.
 
 Group velocities use analytic log-c/log-T tangents through the real GRTM recurrence, with complex fallback for ill-conditioned states. Model kernels retain the original complex dual/hyper-dual implementation. CPU defaults to `threads=1`; `threads=16` parallelizes independent models and their kernels. CUDA work stays on the GPU.

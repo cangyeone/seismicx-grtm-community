@@ -1,13 +1,12 @@
 # Spectral whitening
 
-For complete CPU/CUDA/MPS windowed correlations and stacks, see [noise cross-correlation](NOISE_CORRELATION.md) (dev17).
+Complete windowed CPU/CUDA/MPS correlations, including preprocessing, stacking and gap masks: [noise cross-correlation](NOISE_CORRELATION.md).
 
 English | [简体中文](DATA_PROCESSING.zh-CN.md)
 
 The `grtm.processing` module provides **smooth spectral whitening** and
 **strict (phase-only) whitening** for observed or synthetic seismic records.
-Both functions are also exported from `grtm` in preview `0.6.0.dev15`.
-See [installation](PREVIEW_0.6.0.dev17.md); stable PyPI 0.5.1 does not include it.
+Both functions are exported from `grtm` in 0.7.0.
 
 ```python
 from grtm.processing import spectral_whiten, whiten_spectrum
@@ -94,9 +93,9 @@ comparing processed observations and predictions.
 NumPy float32/64 and complex64/128 run on CPU. PyTorch tensors of those dtypes
 run on their input CPU or CUDA device, including FFT, smoothing, normalization
 and inverse FFT. No NumPy conversion, host array copy or automatic device
-fallback occurs on the tensor path. PyTorch is optional; after installing the dev17 wheel, install a CPU/CUDA/MPS PyTorch
-build appropriate for your device (`pip install torch` for the default build).
-Dev17 supports MPS float32/complex64. Half precision is unsupported.
+fallback occurs on the tensor path. PyTorch is optional (`pip install
+'seismicx-grtm[torch]'` for an installation containing this feature).
+This release supports MPS float32/complex64. Float16 and bfloat16 remain unsupported.
 
 ```python
 import torch
@@ -120,5 +119,8 @@ Sampling and processing settings are fixed host metadata, not trainable tensors.
 
 Run `python examples/spectral_whitening.py --device numpy` (or `cpu`, `cuda`)
 for a complete example. Formula, phase, band-edge, zero-input, batch, dtype,
-gradient and device-residency tests run in the private implementation repository.
-See the [public dev15 validation record](../verification/preview-0.6.0.dev15/verification.json).
+gradient and device-residency checks are in `tests/test_processing.py`:
+
+```sh
+PYTHONPATH=python python -m unittest discover -s tests -p test_processing.py -v
+```

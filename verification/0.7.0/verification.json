@@ -1,0 +1,318 @@
+{
+  "version": "0.7.0",
+  "date": "2026-12-27",
+  "source_commit": "04730b6ad0920351b94ecb395abc8302d28f629f",
+  "source_distribution": false,
+  "compiled_modules": 37,
+  "python_source_files": 0,
+  "platforms": {
+    "macos": {
+      "tested_accelerator": "Apple M4 Max",
+      "installed_wheel_suite": {
+        "python": "3.13.4",
+        "torch": "2.15.0",
+        "tests_run": 249,
+        "passed": 205,
+        "skipped": 44,
+        "failures": 0,
+        "errors": 0
+      },
+      "processing_smoke": {
+        "version": "0.7.0",
+        "python": "3.13.4",
+        "torch": "2.15.0",
+        "backends": [
+          "cpu",
+          "metal"
+        ],
+        "no_python_sources": true,
+        "devices": [
+          {
+            "device": "numpy",
+            "accepted_phase": 21,
+            "accepted_group": 21,
+            "phase_max_abs_km_s": 0.0029998655936016583,
+            "group_max_abs_km_s": 0.013342562843771333,
+            "npz_selective_roundtrip": true
+          },
+          {
+            "device": "cpu",
+            "accepted_phase": 21,
+            "accepted_group": 21,
+            "phase_max_abs_km_s": 0.0029998655936016583,
+            "group_max_abs_km_s": 0.013342562843771333,
+            "npz_selective_roundtrip": true
+          },
+          {
+            "device": "mps",
+            "accepted_phase": 21,
+            "accepted_group": 21,
+            "phase_max_abs_km_s": 0.0029998655936016583,
+            "group_max_abs_km_s": 0.013342562843771333,
+            "npz_selective_roundtrip": true
+          }
+        ]
+      },
+      "per_python_native_checks": [
+        {
+          "version": "0.7.0",
+          "python": "3.10.21",
+          "numpy": "2.2.6",
+          "device": "metal",
+          "cpu_vs_device_relative_l2": {
+            "signal": 2.650374278711705e-15,
+            "spectrum": 2.0904248338085302e-15
+          },
+          "wheel": "seismicx_grtm-0.7.0-cp310-cp310-macosx_11_0_arm64.whl",
+          "contents_report": "macos-cp310.json"
+        },
+        {
+          "version": "0.7.0",
+          "python": "3.11.16",
+          "numpy": "2.4.6",
+          "device": "metal",
+          "cpu_vs_device_relative_l2": {
+            "signal": 2.650374278711705e-15,
+            "spectrum": 2.0904248338085302e-15
+          },
+          "wheel": "seismicx_grtm-0.7.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "contents_report": "macos-cp311.json"
+        },
+        {
+          "version": "0.7.0",
+          "python": "3.12.14",
+          "numpy": "2.5.5",
+          "device": "metal",
+          "cpu_vs_device_relative_l2": {
+            "signal": 2.650374278711705e-15,
+            "spectrum": 2.0904248338085302e-15
+          },
+          "wheel": "seismicx_grtm-0.7.0-cp312-cp312-macosx_11_0_arm64.whl",
+          "contents_report": "macos-cp312.json"
+        },
+        {
+          "version": "0.7.0",
+          "python": "3.13.4",
+          "numpy": "2.5.4",
+          "device": "metal",
+          "cpu_vs_device_relative_l2": {
+            "signal": 2.650374278711705e-15,
+            "spectrum": 2.0904248338085302e-15
+          },
+          "wheel": "seismicx_grtm-0.7.0-cp313-cp313-macosx_11_0_arm64.whl",
+          "contents_report": "macos-cp313.json"
+        },
+        {
+          "version": "0.7.0",
+          "python": "3.14.8",
+          "numpy": "2.5.5",
+          "device": "metal",
+          "cpu_vs_device_relative_l2": {
+            "signal": 2.650374278711705e-15,
+            "spectrum": 2.0904248338085302e-15
+          },
+          "wheel": "seismicx_grtm-0.7.0-cp314-cp314-macosx_11_0_arm64.whl",
+          "contents_report": "macos-cp314.json"
+        }
+      ],
+      "native_binaries_sha256": {
+        "grtm/_lib/_grtm_cpu.dylib": "04fdf6406f5fc2706b045d3d65176f3833f2682f74a0ba09431538381b0bca52",
+        "grtm/_lib/_grtm_metal.dylib": "c1d430e9b80b1d866c06017672046be9a8ec03114e943797ed3f6fcfe5e38709",
+        "grtm/_lib/_grtm_rf_cpu.dylib": "6953066bbb04410a1384507c51c41c3658e16e42d804a180471a71f6205429d3",
+        "grtm/_lib/_grtm_robust_cpu.dylib": "96ca0b81d0bd1d4a52318b7f595418bde50be4e190a9a7d65c4a3135aa2c7e23",
+        "grtm/_lib/_grtm_surface_cpu.dylib": "f1ea6d01399652f537f828b4aa9975594c5459b67a76e06f9c396870dcd595bb",
+        "grtm/_lib/grtm_robust_cpu": "c180f6bdc2c2ec92295c9f82a9ff5c1a7f296ee6c142595f4545592696e49e8b"
+      }
+    },
+    "linux": {
+      "tested_accelerator": "NVIDIA GeForce RTX 5090",
+      "installed_wheel_suite": {
+        "python": "3.13.5",
+        "torch": "2.8.0+cu128",
+        "tests_run": 249,
+        "passed": 237,
+        "skipped": 12,
+        "failures": 0,
+        "errors": 0
+      },
+      "processing_smoke": {
+        "version": "0.7.0",
+        "python": "3.13.5",
+        "torch": "2.8.0+cu128",
+        "backends": [
+          "cpu",
+          "cuda"
+        ],
+        "no_python_sources": true,
+        "devices": [
+          {
+            "device": "numpy",
+            "accepted_phase": 21,
+            "accepted_group": 21,
+            "phase_max_abs_km_s": 0.0029998655936016583,
+            "group_max_abs_km_s": 0.013342801262350434,
+            "npz_selective_roundtrip": true
+          },
+          {
+            "device": "cpu",
+            "accepted_phase": 21,
+            "accepted_group": 21,
+            "phase_max_abs_km_s": 0.0029998655936016583,
+            "group_max_abs_km_s": 0.013342562843771333,
+            "npz_selective_roundtrip": true
+          },
+          {
+            "device": "cuda",
+            "accepted_phase": 21,
+            "accepted_group": 21,
+            "phase_max_abs_km_s": 0.0029998655936016583,
+            "group_max_abs_km_s": 0.013342562843771333,
+            "npz_selective_roundtrip": true
+          }
+        ]
+      },
+      "per_python_native_checks": [
+        {
+          "version": "0.7.0",
+          "python": "3.10.22",
+          "numpy": "2.2.6",
+          "device": "cuda",
+          "cpu_vs_device_relative_l2": {
+            "signal": 5.45038357599875e-15,
+            "spectrum": 4.69923944099758e-15
+          },
+          "wheel": "seismicx_grtm-0.7.0-cp310-cp310-manylinux_2_31_x86_64.whl",
+          "contents_report": "linux-cp310.json"
+        },
+        {
+          "version": "0.7.0",
+          "python": "3.11.18",
+          "numpy": "2.4.6",
+          "device": "cuda",
+          "cpu_vs_device_relative_l2": {
+            "signal": 5.45038357599875e-15,
+            "spectrum": 4.69923944099758e-15
+          },
+          "wheel": "seismicx_grtm-0.7.0-cp311-cp311-manylinux_2_31_x86_64.whl",
+          "contents_report": "linux-cp311.json"
+        },
+        {
+          "version": "0.7.0",
+          "python": "3.12.16",
+          "numpy": "2.5.5",
+          "device": "cuda",
+          "cpu_vs_device_relative_l2": {
+            "signal": 5.45038357599875e-15,
+            "spectrum": 4.69923944099758e-15
+          },
+          "wheel": "seismicx_grtm-0.7.0-cp312-cp312-manylinux_2_31_x86_64.whl",
+          "contents_report": "linux-cp312.json"
+        },
+        {
+          "version": "0.7.0",
+          "python": "3.13.5",
+          "numpy": "2.1.3",
+          "device": "cuda",
+          "cpu_vs_device_relative_l2": {
+            "signal": 5.45038357599875e-15,
+            "spectrum": 4.69923944099758e-15
+          },
+          "wheel": "seismicx_grtm-0.7.0-cp313-cp313-manylinux_2_31_x86_64.whl",
+          "contents_report": "linux-cp313.json"
+        },
+        {
+          "version": "0.7.0",
+          "python": "3.14.11",
+          "numpy": "2.5.5",
+          "device": "cuda",
+          "cpu_vs_device_relative_l2": {
+            "signal": 5.45038357599875e-15,
+            "spectrum": 4.69923944099758e-15
+          },
+          "wheel": "seismicx_grtm-0.7.0-cp314-cp314-manylinux_2_31_x86_64.whl",
+          "contents_report": "linux-cp314.json"
+        }
+      ],
+      "native_binaries_sha256": {
+        "grtm/_lib/_grtm_cpu.so": "4cdd654b88e7245039babbf5c831964308c812db6187ab3c78a4e96d14c5c4aa",
+        "grtm/_lib/_grtm_cuda.so": "03fd1cb75e0ec8ac368b9ac1bfe826b5db2b3d1e4cc3769371f378df2b53e31d",
+        "grtm/_lib/_grtm_rf_cpu.so": "789b4176b2ad76e7372230d889a7914377d240f5e34193938d70bb00e47e2e06",
+        "grtm/_lib/_grtm_rf_cuda.so": "459fc061d0579975386d4c18f04139ce0a0173b5128821323cb8307ca376b2fb",
+        "grtm/_lib/_grtm_robust_cpu.so": "34f8c952cead812e93284ccf5938cca6d8d7ec354cd065fdeb796ab85b5e6d31",
+        "grtm/_lib/_grtm_robust_cuda.so": "d55f344e2ba055801aabea30e58a5f3cf5da8076c6a4568b0baee832647af1e1",
+        "grtm/_lib/_grtm_surface_cpu.so": "b866a1f2abc7b5b457b6bd35df3c9dd56c545231454fd20d190b38835b282d40",
+        "grtm/_lib/_grtm_surface_cuda.so": "e253617c9aca0ddcaa14bc99d65681695c0a233e422a2cf0dbb2e86b97f41683",
+        "grtm/_lib/grtm_robust_cpu": "775a65bb4dafea2a5ee388a4dfc910f8e2e6e5c3ab77b32cdb36bccec8ec59fc",
+        "grtm/_lib/grtm_robust_cuda": "87ba0fd8f028b4f535eb50cafed0d19a1b9b4c0f11cc5a1932ac2d1eab59126d"
+      }
+    }
+  },
+  "native_solver_base": "0.6.0.dev18",
+  "cuda_coverage": "Native kernel symbols checked for all 5 targets on each Linux wheel. Hardware runs on RTX 5090 with PTX JIT disabled.",
+  "cuda_architectures": "cuda-architectures.json",
+  "forward_and_gradient_comparison": {
+    "version": "0.7.0",
+    "device": "NVIDIA GeForce RTX 5090",
+    "quantity": "relative L2",
+    "batch": 3,
+    "cpu_vs_cuda": {
+      "green": 6.948171113847422e-15,
+      "green_gradient": 2.221275519157221e-15,
+      "receiver": 6.645935452957556e-16,
+      "receiver_gradient": 1.288561924925777e-15,
+      "phase": 4.3385468128972314e-13,
+      "phase_gradient": 6.361763992584026e-12,
+      "group": 6.763204609429571e-12,
+      "group_gradient": 1.602138959799942e-10
+    },
+    "cuda_previous_vs_cuda_stable": {
+      "green": 0.0,
+      "green_gradient": 0.0,
+      "receiver": 0.0,
+      "receiver_gradient": 0.0,
+      "phase": 0.0,
+      "phase_gradient": 0.0,
+      "group": 0.0,
+      "group_gradient": 0.0
+    },
+    "setup": "FP64 three-model batch, squared-sum loss. Green displacement, constant-Q receiver functions, second overtone Rayleigh phase and group velocity. Previous CUDA reference from 0.6.0.dev18."
+  },
+  "native_cuda_check": {
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "ptx_jit_disabled": true,
+    "green_spectrum_relative_l2": 4.69923944099758e-15,
+    "robust_periods_s": [
+      0.25,
+      0.5,
+      0.8,
+      1.0
+    ],
+    "robust_finite_roots": 21,
+    "robust_resident_max_abs_m_s": 2.9999682737980038e-09,
+    "robust_cli_max_abs_m_s": 2.9999682737980038e-09
+  },
+  "installed_feidong": {
+    "pairs": 32,
+    "periods": 49,
+    "velocity_grid": 701,
+    "devices": [
+      "MPS FP32",
+      "CUDA FP64"
+    ],
+    "phase": {
+      "valid_points": 491,
+      "qc_disagreements": 0,
+      "max_abs_velocity_difference_km_s": 5.8372548061846885e-06
+    },
+    "group": {
+      "valid_points": 379,
+      "qc_disagreements": 0,
+      "max_abs_velocity_difference_km_s": 7.040349964082537e-05
+    },
+    "same_velocity_masks_and_qc_as_previous_on_each_device": true
+  }
+}

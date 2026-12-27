@@ -5,7 +5,7 @@
 `grtm.noise_cross_correlation` 接收真实记录或合成记录，形状为
 `[..., 台站, 采样点]`，前导维度可代表模型、日期或记录 batch。
 支持 NumPy CPU 和 PyTorch CPU/CUDA 的 float32/float64，NumPy 整数提升为 float64。
-dev17 新增 MPS float32，不支持半精度，不自动回退 CPU。本接口从 **0.6.0.dev16** 起提供，dev15 只有白化。
+支持 MPS float32，不支持半精度，不自动回退 CPU。
 
 ```python
 import torch

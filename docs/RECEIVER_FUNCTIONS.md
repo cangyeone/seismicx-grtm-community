@@ -2,7 +2,7 @@
 
 English | [简体中文](RECEIVER_FUNCTIONS.zh-CN.md)
 
-Install inversion dependencies with `python -m pip install 'seismicx-grtm[rf]==0.5.1'`. NumPy handles synthesis and H–κ stacking; SciPy is loaded for inversion.
+Install inversion dependencies with `python -m pip install 'seismicx-grtm[rf]==0.7.0'`. NumPy handles synthesis and H–κ stacking; SciPy is loaded for inversion.
 
 ## A complete reproducible workflow
 

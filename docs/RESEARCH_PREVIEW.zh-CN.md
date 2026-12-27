@@ -1,26 +1,13 @@
-# 可微接口与积分方法预览版 — 0.6.0.dev1
+# 可微接口与积分方法 · 0.7.0
 
-[English](RESEARCH_PREVIEW.md) | 简体中文
-
-**0.6.0.dev1 为 GitHub 预览版**，新增方向 JVP、原生反向 VJP 和独立波数积分接口。
-PyPI 稳定版 **0.5.1 不包含这些新增接口**。求解器继续只提供二进制，原生积分并未
-获得适用于任意地球模型的完整误差认证。
-
-## 安装
-
-从 [v0.6.0.dev1 Releases](https://github.com/cangyeone/seismicx-grtm-community/releases/tag/v0.6.0.dev1)
-选择与你的 CPython 和操作系统匹配的 wheel，使用实际文件名安装：
+[English](RESEARCH_PREVIEW.md)
 
 ```sh
-python -m pip install ./seismicx_grtm-0.6.0.dev1-<matching-tags>.whl
-python -m pip install scipy python-flint
-python -c 'import grtm; print(grtm.__version__, grtm.available_backends())'
+python -m pip install --only-binary=:all: "seismicx-grtm[quadrature]==0.7.0"
+python -m grtm --info
 ```
 
-`<matching-tags>` 是占位符。框架接口另外安装 torch 或 jax。Mac wheel 包含 CPU + Metal，
-Linux/WSL x86_64 包含 CPU + CUDA，具体 Python 版本以发布资产为准。
-此次预览版通过 GitHub 下载；`pip install seismicx-grtm` 仍安装 PyPI 版本。
-结构导数及研究积分在 CPU 执行，GPU 仍可用于原有正演。
+Linux/WSL x86_64 安装包包含 CPU 与 CUDA 12.8，支持 SM80、86、89、90、120。Apple Silicon 安装包包含 CPU 与 Metal。NumPy 正演默认使用 CPU，张量接口需要与设备匹配的 PyTorch。
 
 ## 方向导数与反向梯度
 

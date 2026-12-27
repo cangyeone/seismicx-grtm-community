@@ -1,32 +1,13 @@
-# Differentiation and quadrature preview — 0.6.0.dev1
+# Differentiation and quadrature · 0.7.0
 
-English | [简体中文](RESEARCH_PREVIEW.zh-CN.md)
-
-The **0.6.0.dev1 GitHub prerelease** adds directional structural derivatives,
-a native reverse VJP and independent wavenumber quadrature. Stable PyPI **0.5.1**
-does not include these APIs. This is a research preview, not a new accuracy
-certificate for every Earth model. Solver implementation remains binary-only.
-
-## Installation and version selection
-
-Download the wheel for your CPython version and operating system from the
-[v0.6.0.dev1 prerelease](https://github.com/cangyeone/seismicx-grtm-community/releases/tag/v0.6.0.dev1),
-then install its actual filename:
+[简体中文](RESEARCH_PREVIEW.zh-CN.md)
 
 ```sh
-python -m pip install ./seismicx_grtm-0.6.0.dev1-<matching-tags>.whl
-python -m pip install scipy python-flint
-python -c 'import grtm; print(grtm.__version__, grtm.available_backends())'
+python -m pip install --only-binary=:all: "seismicx-grtm[quadrature]==0.7.0"
+python -m grtm --info
 ```
 
-`<matching-tags>` is a placeholder, not a literal filename. Optional framework
-adapters require `torch` or `jax` separately. This preview is distributed through
-GitHub Releases; `pip install seismicx-grtm` continues to select the PyPI release.
-See the release asset list and checksums for supported CPython/platform pairs.
-Mac wheels include CPU + Metal; Linux/WSL x86_64 wheels include CPU + CUDA.
-Structural derivatives and research quadrature run on CPU in both packages.
-Existing source, batch, physical-field and receiver-function interfaces remain
-available; see the [forward guide](PYTHON_FORWARD.md).
+Linux/WSL x86_64 wheels include CPU and CUDA 12.8 for SM80, SM86, SM89, SM90 and SM120. Apple Silicon wheels include CPU and Metal. NumPy forward modelling defaults to CPU. Tensor APIs require a compatible PyTorch build.
 
 ## Fixed-grid waveform derivatives
 
